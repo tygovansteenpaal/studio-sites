@@ -10,8 +10,9 @@
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:#000; color:#fff; font-family:'Inter',sans-serif; overflow-x:hidden; }
+  html { overflow-x:hidden; } .nebwrap { position:fixed; inset:0; overflow:hidden; z-index:0; }
   a { color:inherit; text-decoration:none; }
-  .nebula { position:fixed; inset:0; background:url(../shared/img/nebula.jpg) center/cover; opacity:0; transform:scale(1.2); transition:opacity .2s linear; z-index:0; }
+  .nebula { position:absolute; inset:0; background:url(../shared/img/nebula.jpg) center/cover; opacity:0; transform:scale(1.2); transition:opacity .2s linear; z-index:0; }
   canvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; }
   header { position:fixed; top:0; left:0; right:0; height:74px; display:flex; align-items:center; justify-content:center; z-index:20; }
   .brand { display:flex; align-items:center; gap:14px; }
@@ -77,11 +78,11 @@
   .final .links a { border:1px solid #fff; padding:14px 26px; font:600 11px 'Inter'; letter-spacing:.06em; }
   .final .links a:hover { background:#fff; color:#000; }
   footer { position:relative; z-index:10; padding:24px 20px; display:flex; justify-content:space-between; font-size:11px; opacity:.55; letter-spacing:.06em; }
-  @media (max-width:760px){ .right a{display:none} h1.a{left:6vw} h1.b{right:6vw} .planet,.planet.r{flex-direction:column;text-align:left;justify-content:center;gap:40px} .orb{width:70vw} .builds{grid-template-columns:1fr} }
+  @media (max-width:760px){ .right a,.right .div,.right span{display:none} header{justify-content:flex-start;padding-left:18px} .brand{gap:10px} .brand img{width:36px;height:36px} .brand .sep{height:32px} .brand .name{font-size:16px} .brand .name small{font-size:10px} h1.a{left:6vw} h1.b{right:6vw} .planet,.planet.r{flex-direction:column;text-align:left;justify-content:center;gap:40px} .orb{width:70vw} .builds{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
-<div class="nebula" id="nebula"></div>
+<div class="nebwrap"><div class="nebula" id="nebula"></div></div>
 <canvas id="sky"></canvas>
 
 <header>

@@ -19,7 +19,7 @@ const ME = {
     github: 'https://github.com/tygovansteenpaal',
     linkedin: 'https://www.linkedin.com/in/tygo-van-steen-37715a3a9'
   },
-  logos: { flat: IMG + 'logo-flat.jpg', chrome: IMG + 'logo-chrome.jpg', star: IMG + 'logo-star.jpg' }
+  logos: { chrome: IMG + 'logo-chrome.jpg', star: IMG + 'logo-star.jpg' }
 };
 
 const PROJECTS = [

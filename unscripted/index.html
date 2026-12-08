@@ -10,6 +10,7 @@
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:#0e0e0e; color:#fff; font-family:'Manrope',sans-serif; overflow-x:hidden; }
+  html, body { overflow-x:clip; }
   a { color:inherit; text-decoration:none; }
   header { position:fixed; top:0; left:0; right:0; padding:20px 34px; display:flex; justify-content:space-between; align-items:center; z-index:50; }
   .logo { display:flex; align-items:center; gap:10px; font-family:'Syne'; font-weight:800; font-size:18px; letter-spacing:-.02em; }
@@ -84,7 +85,9 @@
   footer .links a:hover { background:#ff6a3d; color:#fff; }
   footer .meta { margin-top:16vh; display:flex; justify-content:space-between; color:#777; font-size:12px; }
   @media (max-width:800px) {
-    header { padding:16px; } .menuPill { display:none; }
+    header { padding:14px 16px; background:linear-gradient(#0e0e0e,rgba(14,14,14,0)); } .menuPill { display:none; }
+    .logo { font-size:13px; gap:8px; } .logo img { width:30px; height:30px; } header .pill { padding:9px 14px; font-size:10px; white-space:nowrap; }
+    .hero h1 { font-size:11vw; }
     .story, .mvbody, .off { grid-template-columns:1fr; } .story .small { grid-column:1; }
     .stack { padding:0 4vw 10vh; } .wcard .lab { flex-direction:column; align-items:flex-start; }
   }
@@ -110,7 +113,7 @@
 <div class="band"><div class="tr" id="b1"></div></div>
 
 <section class="story">
-  <h4>About<img src="../shared/img/logo-flat.jpg" alt=""></h4>
+  <h4>About</h4>
   <div class="big" id="big">I build things people can play, click and use, from the first pixel to the last server call.</div>
   <p class="small" id="intro"></p>
 </section>
@@ -137,7 +140,7 @@
 const list = otherProjects('unscripted');
 /* Floating cards: every project and logo */
 const hero = document.getElementById('hero');
-const cardImgs = [...list.map(p => ({ img: p.img, url: p.url })), { img: ME.logos.flat, url: '#' }];
+const cardImgs = [...list.map(p => ({ img: p.img, url: p.url }))];
 const pos = [[4,8,16,11,-12],[18,62,12,9,8],[42,3,9,14,4],[74,5,18,12,-8],[4,52,11,8,10],[78,40,15,11,6],[72,76,19,12,-4],[46,82,9,9,12]];
 const cards = pos.map(([x,y,w,h,r], i) => {
   const d = document.createElement('a'); d.className = 'cardf'; d.href = cardImgs[i % cardImgs.length].url;
