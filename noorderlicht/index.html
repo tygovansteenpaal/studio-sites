@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noorderlicht | 100 stars above the Wadden Sea</title>
+<title>Tygo van Steenpaal | Night Sky Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
@@ -11,276 +11,205 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:#000; color:#fff; font-family:'Inter',sans-serif; overflow-x:hidden; }
   a { color:inherit; text-decoration:none; }
-  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .nebula { position:fixed; inset:0; background:url(../shared/img/nebula.jpg) center/cover; opacity:0; transform:scale(1.2); transition:opacity .2s linear; z-index:0; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; }
   header { position:fixed; top:0; left:0; right:0; height:74px; display:flex; align-items:center; justify-content:center; z-index:20; }
   .brand { display:flex; align-items:center; gap:14px; }
-  .brand svg { width:34px; height:44px; }
+  .brand img { width:44px; height:44px; border-radius:50%; object-fit:cover; mix-blend-mode:screen; }
   .brand .sep { width:1px; height:40px; background:rgba(255,255,255,.4); }
-  .brand .name { font-size:22px; letter-spacing:.06em; font-weight:300; line-height:1; }
+  .brand .name { font-size:20px; letter-spacing:.06em; font-weight:300; line-height:1; }
   .brand .name b { font-weight:600; }
-  .brand .name small { display:block; font-size:13px; letter-spacing:.08em; margin-top:4px; font-weight:300; }
+  .brand .name small { display:block; font-size:12px; letter-spacing:.1em; margin-top:4px; font-weight:300; }
   .right { position:absolute; right:20px; display:flex; align-items:center; gap:18px; font-size:11px; font-weight:600; letter-spacing:.04em; }
   .right .div { width:1px; height:30px; background:rgba(255,255,255,.25); }
   .sound { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; gap:2px; cursor:pointer; background:rgba(255,255,255,.04); }
-  .sound i { width:2px; background:#fff; height:4px; border-radius:1px; transition:height .2s; }
+  .sound i { width:2px; background:#fff; height:4px; border-radius:1px; }
   .sound.on i { animation:eq 1s infinite ease-in-out; }
   .sound.on i:nth-child(2){animation-delay:.2s} .sound.on i:nth-child(3){animation-delay:.4s} .sound.on i:nth-child(4){animation-delay:.1s}
   @keyframes eq { 50% { height:14px; } }
 
   .scroller { position:relative; z-index:10; }
   .panel { height:100vh; position:relative; }
-  h1 { position:absolute; font-weight:200; font-size:clamp(34px,4.4vw,64px); line-height:1.08; text-transform:uppercase; letter-spacing:.01em; }
+  h1 { position:absolute; font-weight:200; font-size:clamp(34px,4.4vw,64px); line-height:1.08; text-transform:uppercase; }
   h1.a { left:10vw; top:17vh; }
   h1.b { right:10vw; bottom:16vh; text-align:right; }
   .split span { display:inline-block; opacity:0; transform:translateY(.4em); filter:blur(8px); transition:opacity .8s, transform .8s, filter .8s; }
   .split.in span { opacity:1; transform:none; filter:none; }
-  .cta { position:absolute; left:50%; bottom:5vh; transform:translateX(-50%); background:#fff; color:#000; border:0; font:600 11px 'Inter'; letter-spacing:.04em; padding:17px 34px; cursor:pointer; transition:background .3s, color .3s; }
+  .cta { position:absolute; left:50%; bottom:5vh; transform:translateX(-50%); background:#fff; color:#000; border:0; font:600 11px 'Inter'; letter-spacing:.04em; padding:17px 34px; cursor:pointer; transition:background .3s,color .3s,opacity .3s; }
   .cta:hover { background:#000; color:#fff; outline:1px solid #fff; }
-  .hint { position:absolute; left:50%; bottom:5vh; transform:translateX(-50%); font-size:11px; letter-spacing:.14em; opacity:.6; display:none; }
-  .hint::after { content:""; display:block; width:1px; height:40px; background:#fff; margin:14px auto 0; animation:drop 2s infinite; transform-origin:top; }
-  @keyframes drop { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(1);opacity:0} }
+  .speed { position:fixed; left:20px; bottom:20px; z-index:20; font-size:10px; letter-spacing:.2em; opacity:.6; }
 
-  .chapter { height:120vh; display:flex; align-items:center; padding:0 10vw; }
-  .chapter.r { justify-content:flex-end; text-align:right; }
-  .chapter .box { max-width:430px; opacity:0; transform:translateY(30px); transition:all 1s; }
-  .chapter .box.in { opacity:1; transform:none; }
-  .chapter .num { font-size:12px; letter-spacing:.2em; opacity:.6; margin-bottom:18px; }
-  .chapter h2 { font-weight:200; font-size:clamp(28px,3vw,46px); text-transform:uppercase; line-height:1.1; margin-bottom:18px; }
-  .chapter p { font-weight:300; font-size:15px; line-height:1.7; opacity:.8; }
+  .planet { min-height:110vh; display:flex; align-items:center; gap:6vw; padding:0 10vw; }
+  .planet.r { flex-direction:row-reverse; text-align:right; }
+  .orb { display:block; flex:0 0 auto; width:min(42vw,460px); aspect-ratio:1; border-radius:50%; background-size:cover; background-position:center; position:relative; transform:scale(.3) rotate(-20deg); opacity:0; transition:transform 1.4s cubic-bezier(.2,.8,.2,1), opacity 1s; box-shadow:0 0 120px var(--c), inset -60px -40px 120px rgba(0,0,0,.85); cursor:pointer; }
+  .orb::after { content:""; position:absolute; inset:-14%; border-radius:50%; border:1px solid rgba(255,255,255,.25); transform:rotateX(70deg); }
+  .planet.in .orb { transform:none; opacity:1; }
+  .planet .txt { max-width:420px; opacity:0; transform:translateY(30px); transition:all 1s .2s; }
+  .planet.in .txt { opacity:1; transform:none; }
+  .num { font-size:12px; letter-spacing:.2em; opacity:.6; margin-bottom:18px; }
+  .planet h2 { font-weight:200; font-size:clamp(28px,3.2vw,50px); text-transform:uppercase; line-height:1.05; margin-bottom:18px; }
+  .planet p { font-weight:300; font-size:15px; line-height:1.7; opacity:.85; }
+  .planet a.go { display:inline-block; margin-top:22px; background:#fff; color:#000; font:600 11px 'Inter'; letter-spacing:.04em; padding:14px 24px; }
+  .planet a.go:hover { background:var(--c); }
 
-  #card { position:fixed; z-index:30; width:280px; padding:22px; background:rgba(10,14,24,.75); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.15); pointer-events:none; opacity:0; transform:translateY(10px); transition:opacity .3s, transform .3s; }
-  #card.on { opacity:1; transform:none; }
-  #card .k { font-size:10px; letter-spacing:.18em; opacity:.6; }
-  #card h3 { font-weight:300; font-size:22px; margin:8px 0; text-transform:uppercase; }
-  #card p { font-size:13px; font-weight:300; line-height:1.6; opacity:.85; }
+  .section-title { height:60vh; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .section-title h2 { font-weight:200; font-size:clamp(34px,5vw,74px); text-transform:uppercase; }
 
-  .final { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:28px; }
+  .builds { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:0 10vw 20vh; }
+  .builds div { position:relative; aspect-ratio:3/4; overflow:hidden; border:1px solid rgba(255,255,255,.15); }
+  .builds img { width:100%; height:100%; object-fit:cover; opacity:.75; transition:opacity .5s, transform .8s; }
+  .builds div:hover img { opacity:1; transform:scale(1.05); }
+  .builds span { position:absolute; left:18px; bottom:18px; right:18px; font-weight:200; font-size:28px; text-transform:uppercase; }
+  .builds span small { display:block; font-size:13px; font-weight:300; text-transform:none; margin-top:6px; opacity:.85; }
+
+  .orbit { height:120vh; position:relative; display:flex; align-items:center; justify-content:center; }
+  .orbit .core { width:180px; height:180px; border-radius:50%; overflow:hidden; box-shadow:0 0 90px rgba(180,210,255,.4); }
+  .orbit .core img { width:100%; height:100%; object-fit:cover; }
+  .orbit .sk { position:absolute; left:50%; top:50%; font-size:13px; letter-spacing:.14em; font-weight:300; text-transform:uppercase; white-space:nowrap; }
+  .orbit .label { position:absolute; top:14vh; width:100%; text-align:center; }
+  .orbit .label h2 { font-weight:200; font-size:clamp(30px,4vw,60px); text-transform:uppercase; }
+  .orbit .label p { font-weight:300; opacity:.7; margin-top:12px; }
+
+  .final { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:26px; }
   .final h2 { font-weight:200; font-size:clamp(34px,5vw,74px); text-transform:uppercase; line-height:1.05; }
-  .final p { font-weight:300; opacity:.7; max-width:440px; line-height:1.7; }
-  .final .cta { position:static; transform:none; }
+  .final p { font-weight:300; opacity:.75; max-width:460px; line-height:1.7; }
+  .final .links { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .final .links a { border:1px solid #fff; padding:14px 26px; font:600 11px 'Inter'; letter-spacing:.06em; }
+  .final .links a:hover { background:#fff; color:#000; }
   footer { position:relative; z-index:10; padding:24px 20px; display:flex; justify-content:space-between; font-size:11px; opacity:.55; letter-spacing:.06em; }
-  .progress { position:fixed; left:20px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; gap:10px; }
-  .progress i { width:6px; height:6px; border-radius:50%; border:1px solid #fff; opacity:.4; transition:all .4s; }
-  .progress i.on { background:#fff; opacity:1; transform:scale(1.3); }
-  @media (max-width:700px){ .right a{display:none} h1.a{left:6vw} h1.b{right:6vw} .progress{display:none} }
-
-  .credit { position:relative; z-index:5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; font:500 12px/1.4 system-ui,sans-serif; letter-spacing:.02em; background:#000; color:#bbb; border-top:1px solid #222; }
-  .credit a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
-  .credit a:hover { opacity:.7; }
-  .photoBg { position:fixed; inset:0; background-size:cover; background-position:center; z-index:1; opacity:0; transition:opacity 1.4s; pointer-events:none; }
-  .photoBg::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2) 60%, rgba(0,0,0,.6)); }
-  .photoBg.on { opacity:1; }
-  .scroller, header, .progress { z-index:10; }
-  .final { position:relative; }
-  .final .shot { width:min(320px,60vw); aspect-ratio:9/16; object-fit:cover; border:1px solid rgba(255,255,255,.25); box-shadow:0 0 80px rgba(140,190,255,.25); }
+  @media (max-width:760px){ .right a{display:none} h1.a{left:6vw} h1.b{right:6vw} .planet,.planet.r{flex-direction:column;text-align:left;justify-content:center;gap:40px} .orb{width:70vw} .builds{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
+<div class="nebula" id="nebula"></div>
 <canvas id="sky"></canvas>
-<div class="photoBg" id="pFlats" style="background-image:url(img/flats.jpg)"></div>
 
 <header>
   <div class="brand">
-    <svg viewBox="0 0 34 44" fill="none" stroke="#fff" stroke-width="1.4">
-      <path d="M13 42 L15 14 H19 L21 42 Z"/><path d="M12 14 H22 L20 8 H14 Z"/><circle cx="17" cy="5" r="2"/>
-      <path d="M2 6 L11 8 M32 6 L23 8" stroke-width="1"/>
-    </svg>
+    <img src="../shared/img/logo-star.jpg" alt="Tygo van Steenpaal logo">
     <div class="sep"></div>
-    <div class="name"><b>NOORDER</b>LICHT<small>STARS</small></div>
+    <div class="name"><b>TYGO</b> VAN STEENPAAL<small>NIGHT SKY EDITION</small></div>
   </div>
   <div class="right">
-    <a href="#final">DISCOVER MORE ↗</a>
-    <div class="div"></div>
-    <span>EN</span>
-    <div class="div"></div>
+    <a href="../">ALL STYLES ↗</a>
+    <div class="div"></div><span>EN</span><div class="div"></div>
     <div class="sound" id="sound" title="Ambient sound"><i></i><i></i><i></i><i></i></div>
   </div>
 </header>
-
-<div class="progress" id="progress"></div>
+<div class="speed" id="speed">SPEED 0.00 C</div>
 
 <div class="scroller">
   <section class="panel" id="hero">
-    <h1 class="a split">200 years of<br>the Brandaris<br>lighthouse</h1>
-    <h1 class="b split">100 stars<br>that lit the way</h1>
-    <button class="cta" id="start">START THE EXPERIENCE</button>
-    <div class="hint" id="hint">SCROLL TO EXPLORE THE LIGHTHOUSE CONSTELLATION</div>
+    <h1 class="a split">Tygo van<br>Steenpaal</h1>
+    <h1 class="b split">Full-stack developer<br>from the Netherlands</h1>
+    <button class="cta" id="start">START THE JOURNEY</button>
   </section>
 
-  <section class="chapter"><div class="box"><div class="num">01 / THE KEEPERS</div><h2>A light that never slept</h2><p>Long before satellites, keepers climbed the tower every evening at dusk. Every star in this constellation stands for one night they kept the beam turning through storm and fog.</p></div></section>
-  <section class="chapter r"><div class="box"><div class="num">02 / THE SAILORS</div><h2>Home by the stars</h2><p>Fishermen read the sky the way we read a map. Hover the stars to meet the people, ships and stories behind each point of light.</p></div></section>
-  <section class="chapter" id="tide"><div class="box"><div class="num">03 / THE TIDE</div><h2>Mud flats, mirrors of the sky</h2><p>At low tide the Wadden Sea turns into a vast mirror. On clear nights it reflects the stars so well that you lose the horizon entirely.</p></div></section>
-  <section class="chapter r"><div class="box"><div class="num">04 / THE CONSTELLATION</div><h2>One hundred stars, one beam</h2><p>Together they draw the tower that still guides ships through the channel today. Look up, it is all around you.</p></div></section>
+  <div class="section-title"><h2 class="split">Every project<br>is a planet</h2></div>
+  <div id="planets"></div>
 
-  <section class="final" id="final">
-    <img class="shot" src="img/lighthouse.jpg" alt="Lighthouse under the stars">
-    <h2 class="split">Find your star</h2>
-    <p>Noorderlicht is a fictional interactive experience about light, navigation and the night sky above the Dutch islands.</p>
-    <button class="cta" id="again">BACK TO THE SKY</button>
+  <div class="section-title"><h2 class="split">What I build</h2></div>
+  <div class="builds" id="builds"></div>
+
+  <section class="orbit" id="orbit">
+    <div class="label"><h2>In orbit</h2><p>Languages and tools I work with</p></div>
+    <div class="core"><img src="../shared/img/logo-chrome.jpg" alt=""></div>
   </section>
-  <footer><span>© 2026 NOORDERLICHT</span><span>Design study</span></footer>
+
+  <section class="final">
+    <h2 class="split">Off the clock</h2>
+    <p id="intro"></p>
+    <div class="links" id="links"></div>
+    <button class="cta" id="again" style="position:static;transform:none">BACK TO THE START</button>
+  </section>
+  <footer><span>© 2026 TYGO VAN STEENPAAL</span><span>Images generated with Higgsfield</span></footer>
 </div>
 
-<div id="card"><div class="k" id="cK"></div><h3 id="cT"></h3><p id="cP"></p></div>
-
+<script src="../shared/data.js"></script>
 <script>
-/* ---------- Split text ---------- */
+/* Content */
+const list = otherProjects('noorderlicht');
+planets.innerHTML = list.map((p, i) => `
+  <section class="planet ${i % 2 ? 'r' : ''}" style="--c:${p.color}">
+    <a class="orb" href="${p.url}" style="background-image:url(${p.img})" aria-label="${p.title}"></a>
+    <div class="txt"><div class="num">PLANET ${String(i + 1).padStart(2, '0')} / ${p.type.toUpperCase()}</div><h2>${p.title}</h2><p>${p.desc}</p><a class="go" href="${p.url}">VISIT →</a></div>
+  </section>`).join('');
+builds.innerHTML = ME.builds.map(b => `<div><img src="${b.img}" alt="${b.t}"><span>${b.t}<small>${b.d}</small></span></div>`).join('');
+const orbitEl = document.getElementById('orbit');
+const skEls = ME.skills.map(s => { const d = document.createElement('div'); d.className = 'sk'; d.textContent = s; orbitEl.appendChild(d); return d; });
+intro.textContent = ME.intro + ' ' + ME.offClock;
+links.innerHTML = `<a href="${ME.links.github}" target="_blank" rel="noopener">GITHUB</a><a href="${ME.links.linkedin}" target="_blank" rel="noopener">LINKEDIN</a><a href="${ME.links.portfolio}" target="_blank" rel="noopener">PORTFOLIO</a>`;
+
+/* Split text */
 document.querySelectorAll('.split').forEach(el => {
   el.innerHTML = el.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part :
-    [...part].map((ch, i) => `<span style="transition-delay:${i*25}ms">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')).join('');
+    [...part].map((ch, i) => `<span style="transition-delay:${i * 25}ms">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')).join('');
 });
 setTimeout(() => document.querySelectorAll('#hero .split').forEach(e => e.classList.add('in')), 300);
 
-/* ---------- Sky ---------- */
+/* Warp starfield: stars fly towards you, streaks grow with scroll speed */
 const cv = document.getElementById('sky'), c = cv.getContext('2d');
-let W, H, DPR = Math.min(2, devicePixelRatio || 1);
-function resize() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; c.setTransform(DPR,0,0,DPR,0,0); }
+let W, H; const DPR = Math.min(2, devicePixelRatio || 1);
+function resize() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0); }
 resize(); addEventListener('resize', resize);
-
-const bg = Array.from({ length: 700 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + .2, tw: Math.random() * 6.28 }));
-
-/* Lighthouse constellation shape (normalised 0..1) */
-const shape = [
-  [.50,.02],[.47,.08],[.53,.08],[.44,.12],[.56,.12],[.44,.17],[.56,.17],[.50,.14],
-  [.20,.10],[.30,.12],[.38,.14],[.80,.10],[.70,.12],[.62,.14],
-  [.43,.20],[.57,.20],[.42,.30],[.58,.30],[.41,.40],[.59,.40],[.40,.50],[.60,.50],
-  [.39,.60],[.61,.60],[.38,.70],[.62,.70],[.37,.80],[.63,.80],[.36,.90],[.64,.90],
-  [.42,.35],[.58,.35],[.42,.55],[.58,.55],[.41,.75],[.59,.75],
-  [.30,.95],[.40,.95],[.50,.95],[.60,.95],[.70,.95],[.50,.62],[.50,.68]
-];
-const lines = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,6],[1,7],[2,7],[8,9],[9,10],[10,3],[11,12],[12,13],[13,4],
-  [5,14],[6,15],[14,15],[14,16],[15,17],[16,18],[17,19],[18,20],[19,21],[20,22],[21,23],[22,24],[23,25],[24,26],[25,27],[26,28],[27,29],
-  [30,31],[32,33],[34,35],[36,37],[37,38],[38,39],[39,40],[28,37],[29,39],[41,42]];
-const names = ['Keeper Jansen','The Hope','Storm of 1883','Aaltje','North Channel','Fog Night','The Return','Tide Clock','Old Pilot','Wadden Mirror','First Lamp','Last Ferry'];
-const stars = shape.map((p, i) => ({
-  tx: p[0], ty: p[1],
-  sx: Math.random(), sy: Math.random() * .6,
-  name: names[i % names.length],
-  year: 1835 + i * 4,
-  idx: i
-}));
-while (stars.length < 100) { const i = stars.length; stars.push({ tx: Math.random(), ty: Math.random(), sx: Math.random(), sy: Math.random()*.6, name: names[i % names.length], year: 1835 + i * 2, idx:i, loose:true }); }
-
-let form = 0, formTarget = 0, mouse = { x:-999, y:-999 }, hovered = null, t0 = performance.now();
-addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-function layout() {
-  const s = Math.min(W * .5, H * .6), ox = W / 2 - s / 2, oy = H * .16;
-  return { s, ox, oy };
-}
-
-function frame(now) {
-  const t = (now - t0) / 1000;
-  form += (formTarget - form) * .04;
-  c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-
-  // horizon glow / planet edge
-  const sc = scrollY / Math.max(1, document.body.scrollHeight - H);
-  const hy = H * (1.02 + sc * .35);
-  const g = c.createRadialGradient(W * .85, hy + H * .9, H * .2, W * .85, hy + H * .9, H * 1.35);
-  g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.55, 'rgba(160,200,235,.55)');
-  g.addColorStop(.68, 'rgba(60,110,160,.25)'); g.addColorStop(.8, 'rgba(0,0,0,0)');
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-
-  // background stars with parallax
-  bg.forEach(s => {
-    const a = .35 + Math.sin(t * 1.5 + s.tw) * .3;
-    const y = ((s.y * H - scrollY * .08 * s.r) % H + H) % H;
-    c.fillStyle = `rgba(255,255,255,${a})`;
-    c.beginPath(); c.arc(s.x * W, y, s.r, 0, 6.28); c.fill();
-  });
-
-  const L = layout();
-  hovered = null;
-  stars.forEach(s => {
-    const ex = s.loose ? s.tx * W : L.ox + s.tx * L.s, ey = s.loose ? s.ty * H : L.oy + s.ty * L.s;
-    const k = s.loose ? 0 : form;
-    s.x = s.sx * W * (1 - k) + ex * k; s.y = (s.sy * H + Math.sin(t * .3 + s.idx) * 6) * (1 - k) + ey * k;
-    const d = Math.hypot(mouse.x - s.x, mouse.y - s.y);
-    if (d < 14 && !s.loose && form > .6) hovered = s;
-  });
-
-  // constellation lines
-  if (form > .05) {
-    c.strokeStyle = `rgba(255,255,255,${form * .75})`; c.lineWidth = 1;
-    c.shadowColor = '#fff'; c.shadowBlur = 6;
-    lines.forEach(([a, b]) => {
-      const A = stars[a], B = stars[b];
-      const p = Math.min(1, Math.max(0, form * 1.4 - .3));
-      c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(A.x + (B.x - A.x) * p, A.y + (B.y - A.y) * p); c.stroke();
-    });
-    c.shadowBlur = 0;
-    // beam
-    const top = stars[0];
-    const bg2 = c.createLinearGradient(top.x, top.y, top.x + Math.cos(t * .6) * W, top.y);
-    bg2.addColorStop(0, `rgba(255,240,200,${.25 * form})`); bg2.addColorStop(1, 'rgba(255,240,200,0)');
-    c.fillStyle = bg2; c.beginPath(); c.moveTo(top.x, top.y);
-    const ang = Math.sin(t * .6) * .9;
-    c.lineTo(top.x + Math.cos(ang - .08) * W, top.y + Math.sin(ang - .08) * W * .15);
-    c.lineTo(top.x + Math.cos(ang + .08) * W, top.y + Math.sin(ang + .08) * W * .15);
-    c.closePath(); c.fill();
+const N = 900, stars = Array.from({ length: N }, () => ({ x: (Math.random() - .5) * 2, y: (Math.random() - .5) * 2, z: Math.random(), hue: Math.random() < .15 ? 210 + Math.random() * 60 : 0 }));
+let speed = .0015, target = .0015, lastY = scrollY, mx = 0, my = 0;
+addEventListener('mousemove', e => { mx = (e.clientX / W - .5) * 40; my = (e.clientY / H - .5) * 40; });
+function frame() {
+  const dy = Math.abs(scrollY - lastY); lastY = scrollY;
+  target = .0015 + Math.min(.05, dy * .0006);
+  speed += (target - speed) * .08;
+  c.fillStyle = `rgba(0,0,0,${speed > .01 ? .35 : .9})`; c.fillRect(0, 0, W, H);
+  const cx = W / 2 + mx, cy = H / 2 + my, f = Math.max(W, H) * .5;
+  for (const s of stars) {
+    const pz = s.z; s.z -= speed;
+    if (s.z <= .01) { s.x = (Math.random() - .5) * 2; s.y = (Math.random() - .5) * 2; s.z = 1; continue; }
+    const x = cx + s.x / s.z * f, y = cy + s.y / s.z * f, px = cx + s.x / pz * f, py = cy + s.y / pz * f;
+    if (x < 0 || x > W || y < 0 || y > H) { s.z = 1; continue; }
+    const a = Math.min(1, (1 - s.z) * 1.4);
+    c.strokeStyle = s.hue ? `hsla(${s.hue},90%,75%,${a})` : `rgba(255,255,255,${a})`;
+    c.lineWidth = (1 - s.z) * 2.2;
+    c.beginPath(); c.moveTo(px, py); c.lineTo(x, y); c.stroke();
   }
-
-  // stars
-  stars.forEach(s => {
-    const r = (s === hovered ? 4 : s.loose ? 1.2 : 1.8 + form);
-    c.fillStyle = '#fff'; c.shadowColor = '#bfe0ff'; c.shadowBlur = s === hovered ? 20 : 8;
-    c.beginPath(); c.arc(s.x, s.y, r, 0, 6.28); c.fill();
-  });
-  c.shadowBlur = 0;
-
-  const card = document.getElementById('card');
-  if (hovered) {
-    card.classList.add('on');
-    card.style.left = Math.min(W - 300, hovered.x + 18) + 'px'; card.style.top = (hovered.y + 18) + 'px';
-    cK.textContent = `STAR ${String(hovered.idx + 1).padStart(3,'0')} · ${hovered.year}`;
-    cT.textContent = hovered.name;
-    cP.textContent = 'A night logged in the keeper\'s book: wind, sea state and every ship that passed safely under the beam.';
-    document.body.style.cursor = 'pointer';
-  } else { card.classList.remove('on'); document.body.style.cursor = ''; }
-
+  document.getElementById('speed').textContent = `SPEED ${(speed * 20).toFixed(2)} C`;
   requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+frame();
 
-/* ---------- Scroll logic ---------- */
-const boxes = document.querySelectorAll('.chapter .box, .final .split');
-const prog = document.getElementById('progress');
-const secs = document.querySelectorAll('.panel, .chapter, .final');
-secs.forEach(() => prog.appendChild(document.createElement('i')));
+/* Scroll: reveal planets, nebula, orbit */
+const planetEls = [...document.querySelectorAll('.planet')], titles = [...document.querySelectorAll('.section-title .split, .final .split')];
+const neb = document.getElementById('nebula');
 function onScroll() {
-  const max = document.body.scrollHeight - innerHeight;
-  const p = scrollY / max;
-  formTarget = Math.min(1, Math.max(0, (scrollY - innerHeight * .3) / (innerHeight * .9)));
-  boxes.forEach(b => { const r = b.getBoundingClientRect(); if (r.top < innerHeight * .75) b.classList.add('in'); });
-  let active = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight / 2) active = i; });
-  [...prog.children].forEach((d, i) => d.classList.toggle('on', i === active));
-  document.querySelector('#hero .cta').style.opacity = scrollY > 40 ? 0 : 1;
-  const tr = document.getElementById('tide').getBoundingClientRect();
-  pFlats.classList.toggle('on', tr.top < innerHeight * .6 && tr.bottom > innerHeight * .4);
-  hint.style.display = scrollY > 40 || !started ? 'none' : 'block';
+  const max = document.body.scrollHeight - innerHeight, p = scrollY / max;
+  neb.style.opacity = Math.min(.55, Math.max(0, (scrollY - innerHeight * .4) / innerHeight) * .55);
+  neb.style.transform = `scale(${1.2 - p * .2}) rotate(${p * 8}deg)`;
+  planetEls.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .7 && r.bottom > 0) el.classList.add('in'); });
+  titles.forEach(t => { if (t.getBoundingClientRect().top < innerHeight * .8) t.classList.add('in'); });
+  start.style.opacity = scrollY > 40 ? 0 : 1;
 }
-let started = false;
-start.onclick = () => { started = true; start.style.display = 'none'; hint.style.display = 'block'; window.scrollTo({ top: innerHeight * 1.1, behavior: 'smooth' }); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+(function spin(t) {
+  const R = Math.min(W, H) * .32;
+  skEls.forEach((el, i) => { const a = t / 6000 + i / skEls.length * 6.283; el.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R * 1.3}px, ${Math.sin(a) * R * .55}px)`; el.style.opacity = .45 + (Math.sin(a) + 1) * .27; });
+  requestAnimationFrame(spin);
+})(0);
+start.onclick = () => window.scrollTo({ top: innerHeight * 1.4, behavior: 'smooth' });
 again.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
-/* ---------- Ambient sound (generated, no files) ---------- */
+/* Ambient sound, generated */
 let ac, gain;
 sound.onclick = () => {
   if (!ac) {
     ac = new AudioContext(); gain = ac.createGain(); gain.gain.value = 0; gain.connect(ac.destination);
-    [110, 164.8, 220, 329.6].forEach((f, i) => {
+    [110, 164.8, 220, 329.6].forEach((fq, i) => {
       const o = ac.createOscillator(), og = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
-      o.type = 'sine'; o.frequency.value = f; og.gain.value = .05 / (i + 1);
-      lfo.frequency.value = .05 + i * .03; lg.gain.value = .03; lfo.connect(lg); lg.connect(og.gain);
-      o.connect(og); og.connect(gain); o.start(); lfo.start();
+      o.frequency.value = fq; og.gain.value = .05 / (i + 1); lfo.frequency.value = .05 + i * .03; lg.gain.value = .03;
+      lfo.connect(lg); lg.connect(og.gain); o.connect(og); og.connect(gain); o.start(); lfo.start();
     });
   }
   const on = sound.classList.toggle('on');
   gain.gain.linearRampToValueAtTime(on ? .6 : 0, ac.currentTime + 1.2);
 };
 </script>
-<div class="credit"><span>Designed and built by <a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Tygo van Steenpaal</a>, full-stack developer from the Netherlands</span><span><a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="../">All projects</a></span></div>
 </body>
 </html>

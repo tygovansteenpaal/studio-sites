@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northpaw | Strategy and brand studio</title>
+<title>Tygo van Steenpaal | Editorial Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Anton&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -11,26 +11,24 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:#000; color:#fff; font-family:'Inter',sans-serif; overflow-x:hidden; }
   a { color:inherit; text-decoration:none; }
-  .mono { position:fixed; left:50%; top:52%; font-family:'Instrument Serif',serif; font-size:118vh; line-height:.7; color:#141414; transform:translate(-50%,-50%); z-index:0; pointer-events:none; white-space:nowrap; letter-spacing:-.06em; will-change:transform; }
+  .mono { position:fixed; left:50%; top:52%; font-family:'Instrument Serif',serif; font-size:118vh; line-height:.7; color:#141414; transform:translate(-50%,-50%); z-index:0; pointer-events:none; white-space:nowrap; letter-spacing:-.06em; }
+  .logoTop { position:fixed; top:12px; left:16px; z-index:60; width:42px; height:42px; border-radius:50%; overflow:hidden; mix-blend-mode:screen; }
+  .logoTop img { width:100%; height:100%; object-fit:cover; }
   .menuBtn { position:fixed; top:14px; right:16px; z-index:60; font-size:15px; font-weight:500; display:flex; gap:8px; align-items:center; cursor:pointer; background:none; border:0; color:#fff; font-family:inherit; }
-  .menuBtn .plus { display:inline-block; transition:transform .4s; font-size:20px; font-weight:400; }
+  .menuBtn .plus { display:inline-block; transition:transform .4s; font-size:20px; }
   body.open .menuBtn .plus { transform:rotate(45deg); }
-
   .overlay { position:fixed; inset:0; background:#0b0b0b; z-index:50; display:flex; flex-direction:column; justify-content:center; padding:0 16px; clip-path:inset(0 0 100% 0); transition:clip-path .8s cubic-bezier(.7,0,.2,1); }
   body.open .overlay { clip-path:inset(0 0 0 0); }
   .overlay a { font-family:'Instrument Serif'; font-size:clamp(60px,12vh,150px); line-height:.95; text-transform:uppercase; display:block; transform:scaleY(1.35); transform-origin:left bottom; margin-bottom:.25em; color:#777; transition:color .3s, padding .3s; }
   .overlay a:hover { color:#fff; padding-left:20px; }
 
   main { position:relative; z-index:1; }
-  .hero { padding:3vh 16px 0; min-height:100vh; }
+  .hero { padding:9vh 16px 0; min-height:100vh; }
   .line { display:flex; align-items:center; font-family:'Instrument Serif',serif; text-transform:uppercase; font-size:clamp(44px,8.4vw,160px); line-height:.82; height:1.12em; }
   .line .w { white-space:nowrap; display:inline-block; transform:scaleY(1.32); transform-origin:center 70%; }
-  .line .gap { flex:0 0 auto; }
-  .link { font-family:'Inter'; font-size:13px; font-weight:500; display:inline-flex; gap:10px; align-items:center; letter-spacing:.01em; margin:0 4vw; white-space:nowrap; position:relative; }
+  .link { font-family:'Inter'; font-size:13px; font-weight:500; display:inline-flex; gap:10px; align-items:center; margin:0 4vw; white-space:nowrap; position:relative; }
   .link::after { content:""; position:absolute; left:26px; right:0; bottom:-3px; height:1px; background:#fff; transform:scaleX(0); transform-origin:left; transition:transform .35s; }
   .link:hover::after { transform:scaleX(1); }
-  .link .arr { transition:transform .35s; }
-  .link:hover .arr { transform:translateX(5px); }
   .reveal .w { opacity:0; transform:scaleY(1.32) translateY(40%); transition:opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
   .reveal.in .w { opacity:1; transform:scaleY(1.32); }
 
@@ -38,162 +36,133 @@
   .statement p { font-family:'Instrument Serif'; text-transform:uppercase; font-size:clamp(48px,8.6vw,140px); line-height:.9; }
   .statement p span { display:inline-block; transform:scaleY(1.3); transform-origin:bottom; color:#2a2a2a; transition:color .4s; margin-right:.18em; }
   .statement p span.lit { color:#fff; }
-  .statement .gold { padding-left:20vw; }
+  .statement .indent { padding-left:20vw; }
 
-  .work { padding:10vh 16px 20vh; }
-  .work h3 { font-size:12px; font-weight:500; letter-spacing:.08em; margin-bottom:30px; color:#888; }
-  .row { display:grid; grid-template-columns:70px 1fr 1fr 120px; align-items:center; border-top:1px solid #262626; padding:22px 0; cursor:pointer; position:relative; transition:padding .4s; }
+  .work { padding:10vh 16px 10vh; }
+  .work h3, .builds h3 { font-size:12px; font-weight:500; letter-spacing:.08em; margin-bottom:30px; color:#888; }
+  .row { display:grid; grid-template-columns:70px 1fr 1fr 120px; align-items:center; border-top:1px solid #262626; padding:22px 0; position:relative; transition:padding .4s; }
   .row:last-child { border-bottom:1px solid #262626; }
   .row .t { font-family:'Instrument Serif'; text-transform:uppercase; font-size:clamp(30px,4vw,64px); line-height:1; transform:scaleY(1.25); transform-origin:left bottom; }
   .row .s, .row .n, .row .y { font-size:13px; color:#999; }
   .row .y { text-align:right; }
   .row:hover { padding-left:20px; }
   .row:hover .t { color:var(--c); }
-  .preview { position:fixed; width:300px; height:200px; pointer-events:none; z-index:40; opacity:0; transform:translate(-50%,-50%) scale(.8) rotate(-4deg); transition:opacity .3s, transform .3s; display:flex; align-items:flex-end; padding:14px; font-family:'Anton'; font-size:44px; line-height:.9; text-transform:uppercase; color:#000; }
+  .preview { position:fixed; width:320px; height:220px; pointer-events:none; z-index:40; opacity:0; transform:translate(-50%,-50%) scale(.8) rotate(-4deg); transition:opacity .3s, transform .3s; background-size:cover; background-position:center; }
   .preview.on { opacity:1; transform:translate(-50%,-50%) scale(1) rotate(-4deg); }
 
-  .approach { padding:10vh 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .approach div { border-top:1px solid #444; padding-top:16px; }
-  .approach b { font-size:12px; color:#888; font-weight:500; }
-  .approach h4 { font-family:'Instrument Serif'; font-weight:400; text-transform:uppercase; font-size:40px; margin:12px 0; transform:scaleY(1.25); transform-origin:left bottom; }
-  .approach p { font-size:14px; line-height:1.55; color:#aaa; }
-
-  .socials { display:flex; justify-content:space-between; padding:20vh 16px 12vh; font-size:15px; font-weight:500; text-transform:uppercase; }
-  .socials a:hover { opacity:.6; }
-  footer { position:relative; z-index:1; padding:0 16px 14px; display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:16px; }
-  .news { font-size:clamp(22px,2vw,30px); font-weight:500; text-transform:uppercase; display:flex; gap:10px; align-items:center; margin-bottom:22px; cursor:pointer; }
-  .news form { display:none; gap:8px; }
-  .news.open form { display:flex; }
-  .news input { background:none; border:0; border-bottom:1px solid #fff; color:#fff; font:15px 'Inter'; padding:6px 0; width:220px; outline:none; }
-  .news button { background:#fff; color:#000; border:0; padding:6px 14px; font:500 13px 'Inter'; cursor:pointer; }
-  footer p { font-size:12px; color:#aaa; line-height:1.45; max-width:480px; }
-  footer small { display:block; margin-top:24px; font-size:12px; color:#aaa; }
-  .word { font-family:'Anton'; font-size:clamp(40px,6.4vw,110px); line-height:.85; text-align:right; letter-spacing:-.01em; }
-  @media (max-width:800px) {
-    .line { flex-wrap:wrap; height:auto; margin-bottom:.2em; }
-    .link { display:none; }
-    .row { grid-template-columns:40px 1fr; } .row .s, .row .y { display:none; }
-    .approach { grid-template-columns:1fr; }
-    footer { grid-template-columns:1fr; } .word { text-align:left; }
-    .socials { flex-wrap:wrap; gap:16px; }
-  }
-
-  .credit { position:relative; z-index:5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; font:500 12px/1.4 system-ui,sans-serif; letter-spacing:.02em; background:#000; color:#bbb; border-top:1px solid #222; }
-  .credit a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
-  .credit a:hover { opacity:.7; }
-  .preview { background-size:cover !important; background-position:center !important; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.6); }
-  .cases { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; padding:0 16px 14vh; }
-  .cases figure { overflow:hidden; position:relative; }
+  .cases { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; padding:6vh 16px 14vh; }
+  .cases figure { overflow:hidden; }
+  .cases figure:nth-child(even) { margin-top:16vh; }
   .cases img { width:100%; display:block; aspect-ratio:4/3; object-fit:cover; filter:grayscale(1) contrast(1.1); transition:filter .6s, transform .8s; }
   .cases figure:hover img { filter:none; transform:scale(1.04); }
-  .cases figcaption { margin-top:10px; font-size:13px; color:#999; }
+  .cases figcaption { margin-top:10px; font-size:13px; color:#999; line-height:1.5; }
   .cases figcaption b { font-family:'Instrument Serif'; font-weight:400; font-size:30px; color:#fff; text-transform:uppercase; display:block; }
-  .cases figure:nth-child(2) { margin-top:18vh; }
-  @media (max-width:800px){ .cases{grid-template-columns:1fr} .cases figure:nth-child(2){margin-top:0} }
+
+  .builds { padding:10vh 16px; }
+  .bgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .bgrid div { border-top:1px solid #444; padding-top:16px; }
+  .bgrid img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; margin-bottom:14px; filter:grayscale(1); transition:filter .5s; }
+  .bgrid div:hover img { filter:none; }
+  .bgrid h4 { font-family:'Instrument Serif'; font-weight:400; text-transform:uppercase; font-size:44px; margin:6px 0 12px; transform:scaleY(1.25); transform-origin:left bottom; }
+  .bgrid p { font-size:14px; line-height:1.55; color:#aaa; }
+  .skills { display:flex; flex-wrap:wrap; gap:10px 30px; margin-top:12vh; font-family:'Instrument Serif'; text-transform:uppercase; font-size:clamp(30px,4vw,64px); }
+  .skills span { transform:scaleY(1.25); display:inline-block; color:#555; transition:color .3s; }
+  .skills span:hover { color:#fff; }
+
+  .off { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:10vh 16px; }
+  .off img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+  .off figcaption { margin-top:8px; font-size:13px; color:#999; }
+
+  .socials { display:flex; justify-content:space-between; padding:16vh 16px 12vh; font-size:15px; font-weight:500; text-transform:uppercase; flex-wrap:wrap; gap:16px; }
+  .socials a:hover { opacity:.6; }
+  footer { position:relative; z-index:1; padding:0 16px 14px; display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:16px; }
+  footer p { font-size:13px; color:#aaa; line-height:1.5; max-width:480px; }
+  footer small { display:block; margin-top:24px; font-size:12px; color:#aaa; }
+  .word { font-family:'Anton'; font-size:clamp(40px,6.4vw,110px); line-height:.85; text-align:right; }
+  @media (max-width:800px) {
+    .line { flex-wrap:wrap; height:auto; margin-bottom:.2em; } .link { display:none; }
+    .row { grid-template-columns:40px 1fr; } .row .s, .row .y { display:none; }
+    .cases, .bgrid, .off, footer { grid-template-columns:1fr; } .cases figure:nth-child(even){margin-top:0}
+    .word { text-align:left; }
+  }
 </style>
 </head>
 <body>
-<div class="mono" id="mono">Np</div>
+<div class="mono" id="mono">Tv</div>
+<a class="logoTop" href="#"><img src="../shared/img/logo-chrome.jpg" alt="Tygo van Steenpaal logo"></a>
 <button class="menuBtn" id="menuBtn">MENU <span class="plus">+</span></button>
 <div class="overlay">
-  <a href="#statement" class="m">About</a>
-  <a href="#work" class="m">Work</a>
-  <a href="#approach" class="m">Approach</a>
-  <a href="#contact" class="m">Contact</a>
+  <a href="#statement">About</a><a href="#work">Work</a><a href="#builds">Builds</a><a href="#contact">Contact</a><a href="../">All styles</a>
 </div>
 
 <main>
   <section class="hero">
-    <div class="line reveal"><span class="w">Northpaw</span><a class="link" href="#statement"><span class="arr">→</span> ABOUT</a><span class="w">is a studio</span></div>
-    <div class="line reveal"><span class="w">where</span><a class="link" href="#work"><span class="arr">→</span> WORK</a><span class="w">strategy</span></div>
-    <div class="line reveal"><span class="w">learns to</span><a class="link" href="#approach"><span class="arr">→</span> APPROACH</a><span class="w">speak.</span></div>
-    <div class="line reveal"><span class="w">no filler.</span><a class="link" href="#contact"><span class="arr">→</span> CONTACT</a></div>
+    <div class="line reveal"><span class="w">Tygo van</span><a class="link" href="#statement">→ ABOUT</a><span class="w">Steenpaal</span></div>
+    <div class="line reveal"><span class="w">builds</span><a class="link" href="#work">→ WORK</a><span class="w">games,</span></div>
+    <div class="line reveal"><span class="w">web apps</span><a class="link" href="#builds">→ BUILDS</a><span class="w">and</span></div>
+    <div class="line reveal"><span class="w">tools.</span><a class="link" href="#contact">→ CONTACT</a></div>
   </section>
 
   <section class="statement" id="statement">
-    <p id="st">Every company starts with an unfair advantage. Most lose it in the noise.</p>
-    <p class="gold" id="st2">Sharper focus. Clearer voice. Fewer, better decisions.</p>
-    <p id="st3">We find the advantage and make the market hear it.</p>
+    <p class="lightme">Full-stack developer from the Netherlands.</p>
+    <p class="lightme indent">Front end, back end and everything between.</p>
+    <p class="lightme">Off the clock: gym and gaming.</p>
   </section>
 
-  <section class="work" id="work">
-    <h3>SELECTED WORK (FICTIONAL CASES)</h3>
-    <div class="row" data-c="#ff5a36" data-l="Lúca" data-img="img/identity.jpg"><span class="n">01</span><span class="t">Lúca Coffee</span><span class="s">Positioning, identity</span><span class="y">2026</span></div>
-    <div class="row" data-c="#c9ff3a" data-l="Rook" data-img="img/billboard.jpg"><span class="n">02</span><span class="t">Rook Records</span><span class="s">Campaign, brand platform</span><span class="y">2025</span></div>
-    <div class="row" data-c="#7ab8ff" data-l="Vesta"><span class="n">03</span><span class="t">Vesta Care</span><span class="s">Naming, verbal identity</span><span class="y">2025</span></div>
-    <div class="row" data-c="#ffcc33" data-l="Oaro"><span class="n">04</span><span class="t">Oaro Sailing</span><span class="s">Go to market</span><span class="y">2024</span></div>
-    <div class="row" data-c="#ff8ad8" data-l="Mint"><span class="n">05</span><span class="t">Mint &amp; Mortar</span><span class="s">Rebrand</span><span class="y">2024</span></div>
+  <section class="work" id="work"><h3>SELECTED WORK</h3><div id="rows"></div></section>
+  <section class="cases" id="cases"></section>
+
+  <section class="builds" id="builds">
+    <h3>WHAT I BUILD</h3>
+    <div class="bgrid" id="bgrid"></div>
+    <div class="skills" id="skills"></div>
   </section>
 
-  <section class="cases">
-    <figure><img src="img/identity.jpg" alt="Stationery mockup for a fictional coffee brand"><figcaption><b>Lúca Coffee</b>From a family roastery to a brand that fits on one cup sleeve.</figcaption></figure>
-    <figure><img src="img/billboard.jpg" alt="Billboard mockup for a fictional record label"><figcaption><b>Rook Records</b>A loud acid green system for a label that refuses to sit still.</figcaption></figure>
+  <section class="off">
+    <figure><img src="../shared/img/gym.jpg" alt="Dark gym with dumbbells"><figcaption>Gym</figcaption></figure>
+    <figure><img src="../shared/img/gaming.jpg" alt="Gaming setup"><figcaption>Gaming</figcaption></figure>
   </section>
 
-  <section class="approach" id="approach">
-    <div><b>01</b><h4>Listen</h4><p>Interviews with founders, staff and customers. We look for the thing people say when nobody is pitching.</p></div>
-    <div><b>02</b><h4>Decide</h4><p>One position, written in a sentence a new hire could repeat on day one.</p></div>
-    <div><b>03</b><h4>Build</h4><p>Identity, language and the core touchpoints, designed to work at scale without us in the room.</p></div>
-    <div><b>04</b><h4>Train</h4><p>Workshops and playbooks so your team owns the brand after launch.</p></div>
-  </section>
-
-  <div class="socials" id="contact">
-    <a href="#">↗ Instagram</a><a href="#">↗ LinkedIn</a><a href="tel:+31000000000">↗ Phone</a><a href="mailto:studio@northpaw.example">↗ Email</a>
-  </div>
+  <div class="socials" id="contact"></div>
 </main>
 
 <footer>
-  <div>
-    <div class="news" id="news"><span>→ Newsletter sign up</span>
-      <form onsubmit="event.preventDefault(); this.innerHTML='<span style=&quot;font-size:15px&quot;>Thanks, see you in your inbox.</span>'">
-        <input type="email" placeholder="you@company.com" required><button>Join</button>
-      </form>
-    </div>
-    <p>Northpaw is a fictional studio made as a design study. All cases, names and contact details on this page are invented.</p>
-    <small>Northpaw ©2026</small>
-  </div>
-  <div class="word">NORTHPAW</div>
+  <div><p id="fIntro"></p><small>Tygo van Steenpaal ©2026 · Images generated with Higgsfield</small></div>
+  <div class="word">VAN STEENPAAL</div>
 </footer>
-
 <div class="preview" id="preview"></div>
 
+<script src="../shared/data.js"></script>
 <script>
-/* Menu */
+const list = otherProjects('northpaw');
+rows.innerHTML = list.map((p, i) => `<a class="row" href="${p.url}" style="--c:${p.color}" data-img="${p.img}"><span class="n">0${i + 1}</span><span class="t">${p.title}</span><span class="s">${p.type}</span><span class="y">${p.year}</span></a>`).join('');
+cases.innerHTML = list.map(p => `<figure><a href="${p.url}"><img src="${p.img}" alt="${p.title}"></a><figcaption><b>${p.title}</b>${p.desc}</figcaption></figure>`).join('');
+bgrid.innerHTML = ME.builds.map((b, i) => `<div><img src="${b.img}" alt="${b.t}"><b style="font-size:12px;color:#888">0${i + 1}</b><h4>${b.t}</h4><p>${b.d}</p></div>`).join('');
+skills.innerHTML = ME.skills.map(s => `<span>${s}</span>`).join('');
+const L = ME.links;
+contact.innerHTML = `<a href="${L.github}" target="_blank" rel="noopener">↗ GitHub</a><a href="${L.linkedin}" target="_blank" rel="noopener">↗ LinkedIn</a><a href="${L.portfolio}" target="_blank" rel="noopener">↗ Portfolio</a><a href="../">↗ All styles</a>`;
+fIntro.textContent = ME.intro;
+
 menuBtn.onclick = () => document.body.classList.toggle('open');
 document.querySelectorAll('.overlay a').forEach(a => a.onclick = () => document.body.classList.remove('open'));
+document.querySelectorAll('.reveal').forEach((l, i) => { l.querySelectorAll('.w').forEach((w, j) => w.style.transitionDelay = (i * 120 + j * 80) + 'ms'); setTimeout(() => l.classList.add('in'), 100); });
 
-/* Hero reveal */
-document.querySelectorAll('.reveal').forEach((l, i) => {
-  l.querySelectorAll('.w').forEach((w, j) => w.style.transitionDelay = (i * 120 + j * 80) + 'ms');
-  setTimeout(() => l.classList.add('in'), 100);
-});
-
-/* Statement word lighting */
-const paras = ['st','st2','st3'].map(id => document.getElementById(id));
+const paras = [...document.querySelectorAll('.lightme')];
 paras.forEach(p => p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(''));
 const words = paras.flatMap(p => [...p.querySelectorAll('span')]);
-
-const mono = document.getElementById('mono');
 function onScroll() {
-  const y = scrollY;
-  mono.style.transform = `translate(-50%,-50%) rotate(${y * .02}deg) scale(${1 + y * .0002})`;
+  mono.style.transform = `translate(-50%,-50%) rotate(${scrollY * .02}deg) scale(${1 + scrollY * .0002})`;
   words.forEach(w => w.classList.toggle('lit', w.getBoundingClientRect().top < innerHeight * .62));
-  document.querySelector('.hero').style.opacity = Math.max(.35, 1 - y / innerHeight);
+  document.querySelector('.hero').style.opacity = Math.max(.35, 1 - scrollY / innerHeight);
 }
 addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
-/* Work hover preview */
 const pv = document.getElementById('preview');
 document.querySelectorAll('.row').forEach(r => {
-  r.style.setProperty('--c', r.dataset.c);
-  r.addEventListener('mouseenter', () => { pv.style.background = r.dataset.img ? `linear-gradient(transparent 40%, rgba(0,0,0,.6)), url(${r.dataset.img})` : r.dataset.c; pv.textContent = r.dataset.l; pv.classList.add('on'); });
+  r.addEventListener('mouseenter', () => { pv.style.backgroundImage = `url(${r.dataset.img})`; pv.classList.add('on'); });
   r.addEventListener('mouseleave', () => pv.classList.remove('on'));
 });
 addEventListener('mousemove', e => { pv.style.left = e.clientX + 'px'; pv.style.top = e.clientY + 'px'; });
-
-/* Newsletter */
-news.querySelector('span').onclick = () => news.classList.toggle('open');
 </script>
-<div class="credit"><span>Designed and built by <a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Tygo van Steenpaal</a>, full-stack developer from the Netherlands</span><span><a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="../">All projects</a></span></div>
 </body>
 </html>
