@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORVEL GT-1 | Electric grand tourer concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600&family=Inter+Tight:wght@700;900&family=Instrument+Serif&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --mint:#3fe0b5; --pink:#ff1f6b; --accent:#ff1f6b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:#000; color:#fff; font-family:'Inter',sans-serif; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .br::before { content:"[ "; } .br::after { content:" ]"; }
+
+  /* Header: KADER brackets + Noorderlicht centred mark */
+  header { position:fixed; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:center; padding:16px 20px; z-index:60; mix-blend-mode:difference; }
+  .mark { font-family:'Syne'; font-weight:800; font-size:22px; letter-spacing:.18em; }
+  nav { display:flex; gap:20px; font:700 11px 'Inter Tight'; text-transform:uppercase; }
+  nav a:hover { color:var(--mint); }
+  .pill { background:rgba(40,40,40,.6); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.12); border-radius:40px; padding:11px 22px; font:600 11px 'Inter'; letter-spacing:.06em; cursor:pointer; color:#fff; transition:background .3s,color .3s; }
+  .pill:hover { background:#fff; color:#000; }
+
+  /* Loader */
+  #loader { position:fixed; inset:0; z-index:100; background:#000; display:flex; align-items:center; justify-content:center; transition:opacity .8s, visibility .8s; }
+  #loader .n { font:900 clamp(60px,14vw,220px) 'Inter Tight'; letter-spacing:-.05em; color:var(--accent); }
+  body.ready #loader { opacity:0; visibility:hidden; }
+
+  /* Hero: starfield canvas + studio photo + split letters */
+  .hero { height:100vh; position:relative; overflow:hidden; }
+  #stars { position:absolute; inset:0; width:100%; height:100%; }
+  .hero .car { position:absolute; right:-4vw; bottom:4vh; width:78vw; max-width:1300px; aspect-ratio:16/9; background:url(img/studio.jpg) center/cover; -webkit-mask-image:radial-gradient(ellipse 60% 60% at 55% 55%, #000 45%, transparent 75%); mask-image:radial-gradient(ellipse 60% 60% at 55% 55%, #000 45%, transparent 75%); transform:translateX(12vw); opacity:0; transition:transform 1.8s cubic-bezier(.2,.8,.2,1), opacity 1.4s; }
+  body.ready .hero .car { transform:none; opacity:1; }
+  .hero h1 { position:absolute; left:5vw; top:20vh; font-weight:200; font-size:clamp(40px,5.4vw,84px); line-height:1.02; text-transform:uppercase; z-index:3; }
+  .hero h1 em { font-style:normal; color:var(--accent); font-weight:300; transition:color .6s; }
+  .split span { display:inline-block; opacity:0; transform:translateY(.4em); filter:blur(8px); transition:opacity .8s, transform .8s, filter .8s; }
+  body.ready .split span { opacity:1; transform:none; filter:none; }
+  .hero .meta { position:absolute; left:5vw; bottom:7vh; z-index:3; display:flex; gap:40px; font:700 10px 'Inter Tight'; text-transform:uppercase; letter-spacing:.04em; }
+  .hero .meta b { display:block; font:900 32px 'Inter Tight'; letter-spacing:-.03em; }
+  .hero .cta { position:absolute; right:5vw; bottom:7vh; z-index:3; background:#fff; color:#000; padding:17px 30px; font:600 11px 'Inter'; letter-spacing:.06em; border:0; cursor:pointer; }
+  .hero .cta:hover { background:var(--accent); color:#fff; }
+
+  /* Northpaw statement */
+  .statement { padding:24vh 5vw 18vh; position:relative; }
+  .statement .mono { position:absolute; right:-6vw; top:6vh; font-family:'Instrument Serif'; font-size:70vh; line-height:.7; color:#0f0f0f; pointer-events:none; z-index:0; }
+  .statement p { position:relative; font-family:'Instrument Serif'; text-transform:uppercase; font-size:clamp(46px,8vw,130px); line-height:.9; }
+  .statement p span { display:inline-block; transform:scaleY(1.3); transform-origin:bottom; color:#262626; transition:color .4s; margin-right:.18em; }
+  .statement p span.lit { color:#fff; }
+  .statement p span.lit.acc { color:var(--accent); }
+
+  /* Marquee band (Unscripted) */
+  .band { transform:rotate(-3deg); background:var(--accent); color:#000; padding:10px 0; overflow:hidden; width:110vw; margin:0 0 0 -5vw; transition:background .6s; }
+  .band .tr { display:flex; gap:40px; width:max-content; animation:mq 26s linear infinite; font:900 18px 'Inter Tight'; text-transform:uppercase; }
+  @keyframes mq { to { transform:translateX(-50%); } }
+
+  /* Specs (KADER counters + staircase) */
+  .specs { padding:16vh 5vw 10vh; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .specs div { border-top:1px solid #333; padding-top:14px; }
+  .specs .n { font:900 clamp(54px,7vw,120px) 'Inter Tight'; letter-spacing:-.05em; line-height:.9; }
+  .specs .n small { font-size:.3em; letter-spacing:0; margin-left:4px; }
+  .specs .l { font:700 11px 'Inter Tight'; text-transform:uppercase; margin-top:8px; color:#aaa; }
+  .note { padding:0 5vw; font-size:11px; color:#666; }
+
+  /* Sticky stacked scenes (Unscripted) */
+  .scenes { padding:14vh 5vw 4vh; }
+  .scenes h2 { font-family:'Syne'; font-weight:800; font-size:clamp(80px,16vw,260px); text-align:center; line-height:1; background:linear-gradient(100deg,#fff 10%,#888 45%,#2a2a2a 85%); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:6vh; }
+  .scene { position:sticky; top:10vh; height:80vh; border-radius:22px; overflow:hidden; margin-bottom:8vh; transform-origin:center top; background:#111; }
+  .scene img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.08); transition:transform 2s ease-out; }
+  .scene.in img { transform:scale(1); }
+  .scene .lab { position:absolute; left:30px; right:30px; bottom:26px; display:flex; justify-content:space-between; align-items:flex-end; text-shadow:0 2px 24px rgba(0,0,0,.8); }
+  .scene .lab h3 { font-family:'Syne'; font-weight:800; font-size:clamp(28px,3.6vw,56px); line-height:.95; text-transform:uppercase; }
+  .scene .lab p { max-width:340px; font-size:14px; line-height:1.6; color:#ddd; }
+  .scene .tag { position:absolute; top:22px; left:30px; font:700 10px 'Inter Tight'; text-transform:uppercase; background:#000; padding:4px 8px; }
+
+  /* Night (Noorderlicht) */
+  .night { position:relative; height:140vh; }
+  .night .sticky { position:sticky; top:0; height:100vh; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:0 5vw; gap:5vw; }
+  .night img { width:100%; max-height:84vh; object-fit:cover; aspect-ratio:9/16; justify-self:end; max-width:430px; box-shadow:0 0 120px rgba(120,170,255,.25); }
+  .night h2 { font-weight:200; font-size:clamp(34px,4.4vw,70px); line-height:1.05; text-transform:uppercase; }
+  .night p { font-weight:300; color:#aaa; line-height:1.7; margin-top:20px; max-width:420px; }
+
+  /* Configurator */
+  .config { padding:14vh 5vw; display:grid; grid-template-columns:1.4fr 1fr; gap:5vw; align-items:center; }
+  .stage { position:relative; aspect-ratio:16/10; border-radius:22px; overflow:hidden; background:#0a0a0a; }
+  .stage .glow { position:absolute; inset:0; background:radial-gradient(circle at 50% 80%, var(--accent), transparent 60%); opacity:.45; transition:background .6s; }
+  .stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; mix-blend-mode:normal; transition:filter .6s; }
+  .config h3 { font-family:'Syne'; font-weight:800; font-size:clamp(34px,4vw,60px); line-height:.95; text-transform:uppercase; margin-bottom:24px; }
+  .opt { margin-bottom:28px; }
+  .opt b { display:block; font:700 11px 'Inter Tight'; text-transform:uppercase; color:#888; margin-bottom:12px; }
+  .swatches { display:flex; gap:12px; }
+  .swatches button { width:44px; height:44px; border-radius:50%; border:2px solid transparent; cursor:pointer; outline:1px solid #333; outline-offset:3px; transition:transform .2s; }
+  .swatches button.on { outline-color:#fff; transform:scale(1.1); }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .seg button { background:none; border:1px solid #444; color:#fff; border-radius:30px; padding:10px 18px; font:600 12px 'Inter'; cursor:pointer; }
+  .seg button.on { background:#fff; color:#000; border-color:#fff; }
+  .price { font:900 44px 'Inter Tight'; letter-spacing:-.03em; }
+  .price small { display:block; font:400 12px 'Inter'; color:#777; letter-spacing:0; margin-top:6px; }
+
+  /* Detail duo */
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:0 5vw 14vh; }
+  .duo figure { overflow:hidden; border-radius:16px; position:relative; }
+  .duo img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; transition:transform 1s; }
+  .duo figure:hover img { transform:scale(1.05); }
+  .duo figcaption { position:absolute; left:16px; bottom:14px; font:700 10px 'Inter Tight'; text-transform:uppercase; background:#000; padding:4px 8px; }
+
+  footer { background:#000; padding:16vh 5vw 30px; position:relative; overflow:hidden; }
+  footer .big { font:900 clamp(80px,22vw,380px) 'Inter Tight'; letter-spacing:-.06em; line-height:.8; color:var(--accent); transition:color .6s; }
+  footer .row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:40px; font:700 11px 'Inter Tight'; text-transform:uppercase; color:#aaa; }
+  footer .row a { color:#fff; }
+  footer .row a:hover { color:var(--accent); }
+  .about { display:grid; grid-template-columns:1fr 1fr; gap:5vw; margin-bottom:12vh; }
+  .about h4 { font-family:'Instrument Serif'; font-weight:400; text-transform:uppercase; font-size:clamp(36px,4vw,64px); line-height:.95; transform:scaleY(1.2); transform-origin:left bottom; }
+  .about p { color:#aaa; line-height:1.7; font-size:15px; }
+  .about .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .about .chips span { border:1px solid #333; border-radius:30px; padding:6px 14px; font-size:12px; color:#ddd; }
+
+  .cursor { position:fixed; width:12px; height:12px; border-radius:50%; background:#fff; pointer-events:none; z-index:200; transform:translate(-50%,-50%); mix-blend-mode:difference; transition:width .25s,height .25s; }
+  .cursor.big { width:54px; height:54px; }
+
+  @media (max-width:860px) {
+    nav { display:none; }
+    .hero .car { width:120vw; right:-30vw; }
+    .hero .meta { gap:20px; } .hero .cta { bottom:20vh; }
+    .specs { grid-template-columns:1fr 1fr; }
+    .night .sticky, .config, .duo, .about { grid-template-columns:1fr; }
+    .night img { justify-self:start; max-height:50vh; }
+    .cursor { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="n" id="ln">0</div></div>
+<div class="cursor" id="cursor"></div>
+
+<header>
+  <a class="mark" href="#">ORVEL</a>
+  <nav>
+    <a class="br" href="#specs">Specs</a>
+    <a class="br" href="#scenes">Drive</a>
+    <a class="br" href="#config">Configure</a>
+    <a class="br" href="#about">About</a>
+  </nav>
+  <a class="pill" href="#config">BUILD YOURS</a>
+</header>
+
+<section class="hero">
+  <canvas id="stars"></canvas>
+  <div class="car" role="img" aria-label="ORVEL GT-1 in a dark studio"></div>
+  <h1 class="split">The quiet<br>way to be<br><em>very fast</em></h1>
+  <div class="meta">
+    <div><b>GT-1</b>Electric grand tourer</div>
+    <div><b>2027</b>Concept</div>
+    <div><b>NL</b>Designed in</div>
+  </div>
+  <button class="cta" onclick="document.getElementById('statement').scrollIntoView({behavior:'smooth'})">START THE EXPERIENCE</button>
+</section>
+
+<section class="statement" id="statement">
+  <div class="mono">O</div>
+  <p id="st">Built for long roads, empty dunes and the last light over the North Sea.</p>
+</section>
+
+<div class="band"><div class="tr" id="band"></div></div>
+
+<section class="specs" id="specs">
+  <div><div class="n" data-count="2.9" data-dec="1">0</div><div class="l">Seconds 0 to 100 km/h</div></div>
+  <div><div class="n" data-count="640">0<small>km</small></div><div class="l">Range, one charge</div></div>
+  <div><div class="n" data-count="790">0<small>hp</small></div><div class="l">Dual motor output</div></div>
+  <div><div class="n" data-count="18">0<small>min</small></div><div class="l">10 to 80 percent charge</div></div>
+</section>
+<p class="note">ORVEL and the GT-1 are a fictional concept. All figures on this page are invented for this design study.</p>
+
+<section class="scenes" id="scenes">
+  <h2>DRIVE</h2>
+  <div class="scene"><span class="tag">[ 01 · Coast ]</span><img src="img/dunes.jpg" alt="GT-1 on a coastal road through the dunes"><div class="lab"><h3>Dune<br>Road</h3><p>Adaptive air suspension reads the road ahead and settles the car before every corner.</p></div></div>
+  <div class="scene"><span class="tag">[ 02 · Cabin ]</span><img src="img/interior.jpg" alt="GT-1 interior at night"><div class="lab"><h3>The<br>Cabin</h3><p>One wide screen, real switches for the things you touch every day, and silence at 200 km/h.</p></div></div>
+  <div class="scene"><span class="tag">[ 03 · Light ]</span><img src="img/light.jpg" alt="Close up of the GT-1 light bar"><div class="lab"><h3>One<br>Line</h3><p>A single strip of light runs the full width of the nose. It is the only signature the car needs.</p></div></div>
+</section>
+
+<section class="night">
+  <div class="sticky">
+    <div>
+      <h2 class="split2">Parked under<br>a thousand stars</h2>
+      <p>Camp mode keeps the cabin warm, dims every light and opens the glass roof to the sky. Somewhere on the Wadden flats, at low tide, nobody around.</p>
+    </div>
+    <img src="img/flats.jpg" alt="GT-1 parked on tidal flats under the stars">
+  </div>
+</section>
+
+<section class="config" id="config">
+  <div class="stage"><div class="glow" id="glow"></div><img src="img/studio.jpg" alt="GT-1 configurator view" id="cfgImg"></div>
+  <div>
+    <h3>Build your<br>GT-1</h3>
+    <div class="opt"><b>Light accent</b>
+      <div class="swatches" id="sw">
+        <button style="background:#ff1f6b" data-c="#ff1f6b" data-h="0" class="on" aria-label="Magenta"></button>
+        <button style="background:#3fe0b5" data-c="#3fe0b5" data-h="190" aria-label="Mint"></button>
+        <button style="background:#ff7a2e" data-c="#ff7a2e" data-h="40" aria-label="Orange"></button>
+        <button style="background:#8ec5ff" data-c="#8ec5ff" data-h="250" aria-label="Ice blue"></button>
+      </div>
+    </div>
+    <div class="opt"><b>Battery</b><div class="seg" id="bat"><button class="on" data-p="0">Touring 90 kWh</button><button data-p="14000">Long range 110 kWh</button></div></div>
+    <div class="opt"><b>Wheels</b><div class="seg" id="wh"><button class="on" data-p="0">20" Aero</button><button data-p="3500">21" Forged</button></div></div>
+    <div class="price" id="price">€ 129.000<small>Concept pricing, fictional</small></div>
+  </div>
+</section>
+
+<section class="duo">
+  <figure><img src="img/light.jpg" alt="Light bar detail"><figcaption>[ Front signature ]</figcaption></figure>
+  <figure><img src="img/interior.jpg" alt="Cabin detail"><figcaption>[ Cockpit ]</figcaption></figure>
+</section>
+
+<footer id="about">
+  <div class="about">
+    <h4>Designed and built by Tygo van Steenpaal</h4>
+    <div>
+      <p>Full-stack developer from the Netherlands. I build games, web apps and tools. This site combines the styles of four concept sites I made: bracketed navigation and counters, a starfield hero, oversized serif statements and stacked scroll scenes. Off the clock: gym and gaming.</p>
+      <div class="chips"><span>TypeScript</span><span>JavaScript</span><span>PHP</span><span>C++</span><span>Python</span><span>Three.js</span><span>Tailwind</span></div>
+    </div>
+  </div>
+  <div class="big">ORVEL</div>
+  <div class="row">
+    <span>© 2026 · Fictional brand, design study</span>
+    <span><a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> · <a href="../">All projects</a></span>
+  </div>
+</footer>
+
+<script>
+/* Loader */
+let ln = 0; const lnEl = document.getElementById('ln');
+const li = setInterval(() => { ln = Math.min(100, ln + Math.ceil(Math.random() * 9)); lnEl.textContent = ln; if (ln >= 100) { clearInterval(li); setTimeout(() => document.body.classList.add('ready'), 250); } }, 40);
+
+/* Split letters */
+document.querySelectorAll('.split, .split2').forEach(el => {
+  el.innerHTML = el.innerHTML.split(/(<br>|<em>|<\/em>)/).map(p => /^<\/?(br|em)>$/.test(p) ? p :
+    [...p].map((ch, i) => `<span style="transition-delay:${300 + i * 22}ms">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')).join('');
+});
+
+/* Starfield */
+const cv = document.getElementById('stars'), c = cv.getContext('2d');
+let W, H, stars = [];
+function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; stars = Array.from({ length: 420 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, t: Math.random() * 6.28, v: Math.random() * .15 + .02 })); }
+size(); addEventListener('resize', size);
+let mx = 0, my = 0; addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+(function loop(now) {
+  c.clearRect(0, 0, W, H);
+  const g = c.createRadialGradient(W * .7, H * 1.3, H * .2, W * .7, H * 1.3, H * 1.1);
+  g.addColorStop(0, getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() + '55'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  stars.forEach(s => {
+    s.x -= s.v; if (s.x < 0) s.x = W;
+    c.fillStyle = `rgba(255,255,255,${.3 + Math.sin(now / 700 + s.t) * .3})`;
+    c.beginPath(); c.arc(s.x + mx * s.r * 14, s.y + my * s.r * 14, s.r, 0, 6.28); c.fill();
+  });
+  requestAnimationFrame(loop);
+})(0);
+
+/* Statement word lighting */
+const st = document.getElementById('st');
+st.innerHTML = st.textContent.split(' ').map(w => `<span class="${/dunes|North|Sea/.test(w) ? 'a' : ''}">${w}</span>`).join('');
+const words = [...st.children];
+
+/* Band */
+band.innerHTML = Array(16).fill('<span>GT-1 · 640 km · 790 hp · zero noise ·</span>').join('');
+
+/* Counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, dec = +(el.dataset.dec || 0), unit = el.querySelector('small'), t0 = performance.now();
+  (function tick(t) { const k = Math.min(1, (t - t0) / 1500), v = end * (1 - Math.pow(1 - k, 3)); el.firstChild.textContent = v.toFixed(dec); if (k < 1) requestAnimationFrame(tick); })(t0);
+  io.unobserve(el);
+}), { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+
+/* Scenes */
+const scenes = [...document.querySelectorAll('.scene')];
+const io2 = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .2 });
+scenes.forEach(s => io2.observe(s));
+const night = document.querySelector('.night');
+
+function onScroll() {
+  words.forEach(w => { const lit = w.getBoundingClientRect().top < innerHeight * .65; w.classList.toggle('lit', lit); w.classList.toggle('acc', lit && w.classList.contains('a')); });
+  scenes.forEach((s, i) => {
+    const n = scenes[i + 1]; if (!n) return;
+    const d = n.getBoundingClientRect().top - s.getBoundingClientRect().top;
+    const k = Math.min(1, Math.max(0, 1 - d / innerHeight));
+    s.style.transform = `scale(${1 - k * .07})`; s.style.filter = `brightness(${1 - k * .5})`;
+  });
+  const nr = night.getBoundingClientRect();
+  if (nr.top < innerHeight * .5) night.querySelectorAll('.split2 span').forEach(s => { s.style.opacity = 1; s.style.transform = 'none'; s.style.filter = 'none'; });
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* Configurator */
+const base = 129000; let extra = { bat: 0, wh: 0 };
+function price() { document.getElementById('price').firstChild.textContent = '€ ' + (base + extra.bat + extra.wh).toLocaleString('nl-NL') + ' '; }
+document.querySelectorAll('#sw button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#sw button').forEach(x => x.classList.toggle('on', x === b));
+  document.documentElement.style.setProperty('--accent', b.dataset.c);
+  cfgImg.style.filter = `hue-rotate(${b.dataset.h}deg)`;
+});
+['bat', 'wh'].forEach(id => document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+  document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b));
+  extra[id] = +b.dataset.p; price();
+}));
+
+/* Cursor */
+const cu = document.getElementById('cursor');
+addEventListener('mousemove', e => { cu.style.left = e.clientX + 'px'; cu.style.top = e.clientY + 'px'; });
+document.querySelectorAll('a,button,.scene').forEach(el => { el.addEventListener('mouseenter', () => cu.classList.add('big')); el.addEventListener('mouseleave', () => cu.classList.remove('big')); });
+</script>
+</body>
+</html>

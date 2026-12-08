@@ -88,6 +88,17 @@
     .mvbody ul { grid-template-columns:1fr; } .svc { grid-template-columns:1fr; }
     .stack { padding:0 4vw 10vh; }
   }
+
+  .credit { position:relative; z-index:5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; font:500 12px/1.4 system-ui,sans-serif; letter-spacing:.02em; background:#000; color:#bbb; border-top:1px solid #222; }
+  .credit a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  .credit a:hover { opacity:.7; }
+  .cardf.ph { background-size:cover !important; background-position:center !important; }
+  .wcard img { width:100%; height:100%; object-fit:cover; display:block; }
+  .wcard .lab { text-shadow:0 2px 20px rgba(0,0,0,.7); }
+  .strip { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:0 10vw 10vh; }
+  .strip img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; display:block; }
+  .strip div:nth-child(2) { transform:translateY(8vh); }
+  @media (max-width:800px){ .strip{grid-template-columns:1fr} .strip div:nth-child(2){transform:none} }
 </style>
 </head>
 <body>
@@ -110,6 +121,7 @@
   <div class="stack">
     <div class="wcard"><canvas data-art="ring"></canvas><div class="lab"><h3>Orbit<br>Festival</h3><span>Identity, live event · 2026</span></div></div>
     <div class="wcard"><canvas data-art="ribbons"></canvas><div class="lab"><h3>Rood<br>Studio</h3><span>Launch campaign · 2025</span></div></div>
+    <div class="wcard"><img src="img/install.jpg" alt="Light installation"><div class="lab"><h3>Lumen<br>Hall</h3><span>Light installation · 2026</span></div></div>
     <div class="wcard"><canvas data-art="grid"></canvas><div class="lab"><h3>Factory<br>Nine</h3><span>Pop-up experience · 2025</span></div></div>
   </div>
 </section>
@@ -120,6 +132,12 @@
   <h4>The Story</h4>
   <div class="big" id="big">Every brand hides a pulse. We make it loud enough to feel.</div>
   <p class="small">We build brands from the core outwards: strategy, identity and experiences that keep going after the screen turns off. No decks for the sake of decks. Just honest workshops, sharp ideas and work that moves. Creativity here does not stay on paper. It becomes spaces, activations and stories people walk into.</p>
+</section>
+
+<section class="strip">
+  <div><img src="img/popup.jpg" alt="Pop-up store installation"></div>
+  <div><img src="img/prism.jpg" alt="Glass prism splitting light"></div>
+  <div><img src="img/crossing.jpg" alt="Person crossing a street from above"></div>
 </section>
 
 <section class="mv">
@@ -146,18 +164,18 @@
 /* ---------- Floating cards ---------- */
 const hero = document.getElementById('hero');
 const arts = [
-  'linear-gradient(120deg,#111 30%,#ff3d3d 45%,#ffb13d 50%,#3dd9ff 56%,#111 70%)',
+  'url(img/prism.jpg)',
   'radial-gradient(circle at 50% 30%,#eee,#555 30%,#111 70%)',
   'linear-gradient(160deg,#1a1a1a,#999 48%,#fff 50%,#999 52%,#1a1a1a)',
-  'repeating-linear-gradient(135deg,#eee 0 14px,#222 14px 28px)',
-  'radial-gradient(circle at 30% 70%,#ff6a3d,#2a0d00 60%)',
+  'url(img/crossing.jpg)',
+  'url(img/popup.jpg)',
   'conic-gradient(from 40deg,#111,#666,#111,#ddd,#111)',
-  'linear-gradient(0deg,#000,#3a3a3a 50%,#fff 51%,#000 52%)',
+  'url(img/install.jpg)',
   'radial-gradient(circle at 60% 40%,#6ab8ff,#001a33 65%)'
 ];
 const pos = [[4,6,16,12,-12],[14,11,5,10,8],[44,2,8,20,4],[74,4,18,13,-8],[5,52,10,11,10],[78,40,15,13,6],[74,78,20,13,-4],[47,84,8,10,12]];
 const cards = pos.map(([x,y,w,h,r],i) => {
-  const d = document.createElement('div'); d.className = 'cardf';
+  const d = document.createElement('div'); d.className = 'cardf' + (arts[i].startsWith('url') ? ' ph' : '');
   d.style.cssText = `left:${x}vw;top:${y}vh;width:${w}vw;height:${h}vw;background:${arts[i]};`;
   d.dataset.r = r; d.dataset.z = (i % 3) * 60 - 40;
   hero.appendChild(d); return d;
@@ -272,5 +290,6 @@ setTab('m');
 
 addEventListener('scroll', () => { stackFx(); storyFx(); }, { passive:true }); stackFx(); storyFx();
 </script>
+<div class="credit"><span>Designed and built by <a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Tygo van Steenpaal</a>, full-stack developer from the Netherlands</span><span><a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="../">All projects</a></span></div>
 </body>
 </html>

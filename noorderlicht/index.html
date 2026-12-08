@@ -63,10 +63,21 @@
   .progress i { width:6px; height:6px; border-radius:50%; border:1px solid #fff; opacity:.4; transition:all .4s; }
   .progress i.on { background:#fff; opacity:1; transform:scale(1.3); }
   @media (max-width:700px){ .right a{display:none} h1.a{left:6vw} h1.b{right:6vw} .progress{display:none} }
+
+  .credit { position:relative; z-index:5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; font:500 12px/1.4 system-ui,sans-serif; letter-spacing:.02em; background:#000; color:#bbb; border-top:1px solid #222; }
+  .credit a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  .credit a:hover { opacity:.7; }
+  .photoBg { position:fixed; inset:0; background-size:cover; background-position:center; z-index:1; opacity:0; transition:opacity 1.4s; pointer-events:none; }
+  .photoBg::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2) 60%, rgba(0,0,0,.6)); }
+  .photoBg.on { opacity:1; }
+  .scroller, header, .progress { z-index:10; }
+  .final { position:relative; }
+  .final .shot { width:min(320px,60vw); aspect-ratio:9/16; object-fit:cover; border:1px solid rgba(255,255,255,.25); box-shadow:0 0 80px rgba(140,190,255,.25); }
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
+<div class="photoBg" id="pFlats" style="background-image:url(img/flats.jpg)"></div>
 
 <header>
   <div class="brand">
@@ -98,10 +109,11 @@
 
   <section class="chapter"><div class="box"><div class="num">01 / THE KEEPERS</div><h2>A light that never slept</h2><p>Long before satellites, keepers climbed the tower every evening at dusk. Every star in this constellation stands for one night they kept the beam turning through storm and fog.</p></div></section>
   <section class="chapter r"><div class="box"><div class="num">02 / THE SAILORS</div><h2>Home by the stars</h2><p>Fishermen read the sky the way we read a map. Hover the stars to meet the people, ships and stories behind each point of light.</p></div></section>
-  <section class="chapter"><div class="box"><div class="num">03 / THE TIDE</div><h2>Mud flats, mirrors of the sky</h2><p>At low tide the Wadden Sea turns into a vast mirror. On clear nights it reflects the stars so well that you lose the horizon entirely.</p></div></section>
+  <section class="chapter" id="tide"><div class="box"><div class="num">03 / THE TIDE</div><h2>Mud flats, mirrors of the sky</h2><p>At low tide the Wadden Sea turns into a vast mirror. On clear nights it reflects the stars so well that you lose the horizon entirely.</p></div></section>
   <section class="chapter r"><div class="box"><div class="num">04 / THE CONSTELLATION</div><h2>One hundred stars, one beam</h2><p>Together they draw the tower that still guides ships through the channel today. Look up, it is all around you.</p></div></section>
 
   <section class="final" id="final">
+    <img class="shot" src="img/lighthouse.jpg" alt="Lighthouse under the stars">
     <h2 class="split">Find your star</h2>
     <p>Noorderlicht is a fictional interactive experience about light, navigation and the night sky above the Dutch islands.</p>
     <button class="cta" id="again">BACK TO THE SKY</button>
@@ -244,6 +256,8 @@ function onScroll() {
   let active = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight / 2) active = i; });
   [...prog.children].forEach((d, i) => d.classList.toggle('on', i === active));
   document.querySelector('#hero .cta').style.opacity = scrollY > 40 ? 0 : 1;
+  const tr = document.getElementById('tide').getBoundingClientRect();
+  pFlats.classList.toggle('on', tr.top < innerHeight * .6 && tr.bottom > innerHeight * .4);
   hint.style.display = scrollY > 40 || !started ? 'none' : 'block';
 }
 let started = false;
@@ -267,5 +281,6 @@ sound.onclick = () => {
   gain.gain.linearRampToValueAtTime(on ? .6 : 0, ac.currentTime + 1.2);
 };
 </script>
+<div class="credit"><span>Designed and built by <a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Tygo van Steenpaal</a>, full-stack developer from the Netherlands</span><span><a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="../">All projects</a></span></div>
 </body>
 </html>

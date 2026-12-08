@@ -77,6 +77,19 @@
     footer { grid-template-columns:1fr; } .word { text-align:left; }
     .socials { flex-wrap:wrap; gap:16px; }
   }
+
+  .credit { position:relative; z-index:5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; font:500 12px/1.4 system-ui,sans-serif; letter-spacing:.02em; background:#000; color:#bbb; border-top:1px solid #222; }
+  .credit a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  .credit a:hover { opacity:.7; }
+  .preview { background-size:cover !important; background-position:center !important; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.6); }
+  .cases { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; padding:0 16px 14vh; }
+  .cases figure { overflow:hidden; position:relative; }
+  .cases img { width:100%; display:block; aspect-ratio:4/3; object-fit:cover; filter:grayscale(1) contrast(1.1); transition:filter .6s, transform .8s; }
+  .cases figure:hover img { filter:none; transform:scale(1.04); }
+  .cases figcaption { margin-top:10px; font-size:13px; color:#999; }
+  .cases figcaption b { font-family:'Instrument Serif'; font-weight:400; font-size:30px; color:#fff; text-transform:uppercase; display:block; }
+  .cases figure:nth-child(2) { margin-top:18vh; }
+  @media (max-width:800px){ .cases{grid-template-columns:1fr} .cases figure:nth-child(2){margin-top:0} }
 </style>
 </head>
 <body>
@@ -105,11 +118,16 @@
 
   <section class="work" id="work">
     <h3>SELECTED WORK (FICTIONAL CASES)</h3>
-    <div class="row" data-c="#ff5a36" data-l="Halde"><span class="n">01</span><span class="t">Halde Energy</span><span class="s">Positioning, identity</span><span class="y">2026</span></div>
-    <div class="row" data-c="#c9ff3a" data-l="Rook"><span class="n">02</span><span class="t">Rook Coffee</span><span class="s">Brand platform</span><span class="y">2025</span></div>
+    <div class="row" data-c="#ff5a36" data-l="Lúca" data-img="img/identity.jpg"><span class="n">01</span><span class="t">Lúca Coffee</span><span class="s">Positioning, identity</span><span class="y">2026</span></div>
+    <div class="row" data-c="#c9ff3a" data-l="Rook" data-img="img/billboard.jpg"><span class="n">02</span><span class="t">Rook Records</span><span class="s">Campaign, brand platform</span><span class="y">2025</span></div>
     <div class="row" data-c="#7ab8ff" data-l="Vesta"><span class="n">03</span><span class="t">Vesta Care</span><span class="s">Naming, verbal identity</span><span class="y">2025</span></div>
     <div class="row" data-c="#ffcc33" data-l="Oaro"><span class="n">04</span><span class="t">Oaro Sailing</span><span class="s">Go to market</span><span class="y">2024</span></div>
     <div class="row" data-c="#ff8ad8" data-l="Mint"><span class="n">05</span><span class="t">Mint &amp; Mortar</span><span class="s">Rebrand</span><span class="y">2024</span></div>
+  </section>
+
+  <section class="cases">
+    <figure><img src="img/identity.jpg" alt="Stationery mockup for a fictional coffee brand"><figcaption><b>Lúca Coffee</b>From a family roastery to a brand that fits on one cup sleeve.</figcaption></figure>
+    <figure><img src="img/billboard.jpg" alt="Billboard mockup for a fictional record label"><figcaption><b>Rook Records</b>A loud acid green system for a label that refuses to sit still.</figcaption></figure>
   </section>
 
   <section class="approach" id="approach">
@@ -168,7 +186,7 @@ addEventListener('scroll', onScroll, { passive:true }); onScroll();
 const pv = document.getElementById('preview');
 document.querySelectorAll('.row').forEach(r => {
   r.style.setProperty('--c', r.dataset.c);
-  r.addEventListener('mouseenter', () => { pv.style.background = r.dataset.c; pv.textContent = r.dataset.l; pv.classList.add('on'); });
+  r.addEventListener('mouseenter', () => { pv.style.background = r.dataset.img ? `linear-gradient(transparent 40%, rgba(0,0,0,.6)), url(${r.dataset.img})` : r.dataset.c; pv.textContent = r.dataset.l; pv.classList.add('on'); });
   r.addEventListener('mouseleave', () => pv.classList.remove('on'));
 });
 addEventListener('mousemove', e => { pv.style.left = e.clientX + 'px'; pv.style.top = e.clientY + 'px'; });
@@ -176,5 +194,6 @@ addEventListener('mousemove', e => { pv.style.left = e.clientX + 'px'; pv.style.
 /* Newsletter */
 news.querySelector('span').onclick = () => news.classList.toggle('open');
 </script>
+<div class="credit"><span>Designed and built by <a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Tygo van Steenpaal</a>, full-stack developer from the Netherlands</span><span><a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="../">All projects</a></span></div>
 </body>
 </html>

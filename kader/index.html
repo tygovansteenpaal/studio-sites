@@ -98,6 +98,19 @@
     .facts { grid-template-columns:1fr; }
     .cursor { display:none; }
   }
+
+  .credit { position:relative; z-index:5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; font:500 12px/1.4 system-ui,sans-serif; letter-spacing:.02em; background:#000; color:#bbb; border-top:1px solid #222; }
+  .credit a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  .credit a:hover { opacity:.7; }
+  .reel .photo { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.6; transition:opacity .8s, transform 6s ease-out; mix-blend-mode:hard-light; }
+  .reel .photo.swap { opacity:0; }
+  .gallery { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; padding:0 16px 14vh; }
+  .gallery figure { position:relative; overflow:hidden; }
+  .gallery img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.15); transition:transform 1.4s cubic-bezier(.2,.7,.2,1); filter:saturate(1.1); }
+  .gallery figure.in img { transform:scale(1); }
+  .gallery figcaption { position:absolute; left:10px; bottom:8px; font-size:10px; font-weight:800; text-transform:uppercase; background:#000; padding:3px 6px; }
+  .gallery .tall { grid-row:span 2; }
+  @media (max-width:800px){ .gallery{grid-template-columns:1fr} .gallery .tall{grid-row:auto} }
 </style>
 </head>
 <body>
@@ -129,6 +142,7 @@
 <main id="top">
   <section class="reel" id="work">
     <div class="frame" id="frame"></div>
+    <div class="photo" id="photo"></div>
     <div class="shape" id="s1"></div>
     <div class="shape" id="s2"></div>
     <div class="lists">
@@ -173,6 +187,12 @@
       <div class="step" style="top:88vh;width:calc(100vw - 32px)"></div>
       <div class="statement" id="statement">®A full service<br>production partner<br>for the low countries<br>and beyond</div>
     </div>
+  </section>
+
+  <section class="gallery">
+    <figure class="tall"><img src="img/harbour.jpg" alt="Night shoot at an industrial harbour"><figcaption>[ Night Ferry · Hook of Holland ]</figcaption></figure>
+    <figure><img src="img/dunes.jpg" alt="Film crew in the dunes at golden hour"><figcaption>[ Low Tide · Wadden coast ]</figcaption></figure>
+    <figure><img src="img/canal.jpg" alt="Film set inside a canal house"><figcaption>[ Glass City · Amsterdam ]</figcaption></figure>
   </section>
 
   <section class="facts" id="facts">
@@ -239,7 +259,10 @@ function show(i) {
   document.querySelectorAll('.lists li').forEach(li => li.classList.toggle('on', +li.dataset.i === cur));
   mTitle.textContent = p.t; mAgency.textContent = p.a; mDir.textContent = p.d; mLoc.textContent = p.l;
   frame.style.background = `radial-gradient(circle at 30% 30%, ${p.c[0]}, ${p.c[1]} 70%)`;
-  thumb.style.background = `linear-gradient(135deg, ${p.c[1]}, ${p.c[0]})`;
+  const img = `img/${['dunes','harbour','canal'][cur % 3]}.jpg`;
+  photo.classList.add('swap');
+  setTimeout(() => { photo.style.backgroundImage = `url(${img})`; photo.classList.remove('swap'); photo.style.transform = `scale(${1.05 + (cur % 2) * .05})`; }, 250);
+  thumb.style.backgroundImage = `linear-gradient(135deg, ${p.c[1]}aa, ${p.c[0]}55), url(${img})`; thumb.style.backgroundSize = 'cover';
   s1.style.cssText = `width:40vw;height:40vw;left:${10+cur*5%40}vw;top:${10+cur*7%30}vh;background:${p.c[0]};opacity:.35`;
   s2.style.cssText = `width:22vw;height:22vw;right:${8+cur*3%20}vw;top:${30+cur*4%25}vh;background:#fff;opacity:.12`;
 }
@@ -297,6 +320,8 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(el);
 }), { threshold:.5 });
 document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+const io2 = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold:.2 });
+document.querySelectorAll('.gallery figure').forEach(f => io2.observe(f));
 
 /* ---------- Brand marquee ---------- */
 const names = ['Field & Co','Lowland','Northside','Ochre','Maré','Open Studio','Studio Hoek'];
@@ -310,5 +335,6 @@ document.querySelectorAll('a,button,li').forEach(el => {
   el.addEventListener('mouseleave', () => cur$.classList.remove('big'));
 });
 </script>
+<div class="credit"><span>Designed and built by <a href="https://tygovansteenpaal.github.io/portfolio/" target="_blank" rel="noopener">Tygo van Steenpaal</a>, full-stack developer from the Netherlands</span><span><a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="../">All projects</a></span></div>
 </body>
 </html>
