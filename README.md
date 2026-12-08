@@ -6,11 +6,11 @@ An overview of five concept sites for brands that do not exist. Every project li
 
 | Project | Concept | Stack | Live | Code |
 | --- | --- | --- | --- | --- |
-| ORVEL GT-1 | Electric car brand | React, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/orvel-gt1/) | [orvel-gt1](https://github.com/tygovansteenpaal/orvel-gt1) |
-| Golfslag | Beach music festival | Laravel, Blade, Vite | [Open](https://tygovansteenpaal.github.io/golfslag-festival/) | [golfslag-festival](https://github.com/tygovansteenpaal/golfslag-festival) |
-| Noorderlicht | Planetarium | Three.js, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/noorderlicht-planetarium/) | [noorderlicht-planetarium](https://github.com/tygovansteenpaal/noorderlicht-planetarium) |
-| Northpaw | Boxing club | Vue, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/northpaw-boxing/) | [northpaw-boxing](https://github.com/tygovansteenpaal/northpaw-boxing) |
-| Unscripted | Indie game studio | Svelte, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/unscripted-games/) | [unscripted-games](https://github.com/tygovansteenpaal/unscripted-games) |
+| VELKARO GT-1 | Electric car brand | React, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/velkaro-gt1/) | [velkaro-gt1](https://github.com/tygovansteenpaal/velkaro-gt1) |
+| Zilttij | Beach music festival | Laravel, Blade, Vite | [Open](https://tygovansteenpaal.github.io/zilttij-festival/) | [zilttij-festival](https://github.com/tygovansteenpaal/zilttij-festival) |
+| Sterrewad | Planetarium | Three.js, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/sterrewad-planetarium/) | [sterrewad-planetarium](https://github.com/tygovansteenpaal/sterrewad-planetarium) |
+| Klinkvuist | Boxing club | Vue, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/klinkvuist-boxing/) | [klinkvuist-boxing](https://github.com/tygovansteenpaal/klinkvuist-boxing) |
+| Wobblequill | Indie game studio | Svelte, TypeScript, Vite | [Open](https://tygovansteenpaal.github.io/wobblequill-games/) | [wobblequill-games](https://github.com/tygovansteenpaal/wobblequill-games) |
 
 ## This overview
 
