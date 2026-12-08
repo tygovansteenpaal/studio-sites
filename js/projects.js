@@ -1,4 +1,3 @@
-// Every project lives in its own repository and deploys to its own GitHub Pages site.
 const BASE = 'https://tygovansteenpaal.github.io/';
 const REPO = 'https://github.com/tygovansteenpaal/';
 

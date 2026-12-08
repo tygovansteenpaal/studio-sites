@@ -4,7 +4,6 @@ const list = document.getElementById('list');
 const filters = document.getElementById('filters');
 const preview = document.getElementById('preview');
 
-/* Rows */
 list.innerHTML = projects
   .map((p, i) => `
     <article class="row" style="--c:${p.color}" data-stack="${p.stack.join(' ')}" data-image="${p.image}">
@@ -18,7 +17,6 @@ list.innerHTML = projects
     </article>`)
   .join('');
 
-/* Filter by technology */
 const stacks = ['All', ...new Set(projects.flatMap((p) => p.stack))];
 filters.innerHTML = stacks.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-stack="${s}">${s}</button>`).join('');
 filters.addEventListener('click', (e) => {
@@ -31,7 +29,6 @@ filters.addEventListener('click', (e) => {
   });
 });
 
-/* Image preview that follows the mouse */
 list.addEventListener('mousemove', (e) => {
   const row = e.target.closest('.row');
   if (!row) return;
@@ -42,7 +39,6 @@ list.addEventListener('mousemove', (e) => {
 });
 list.addEventListener('mouseleave', () => preview.classList.remove('on'));
 
-/* Cards with screenshots for phones and a second view */
 document.getElementById('cards').innerHTML = projects
   .map((p) => `
     <a class="card" href="${p.live}" style="--c:${p.color}">
@@ -51,7 +47,6 @@ document.getElementById('cards').innerHTML = projects
     </a>`)
   .join('');
 
-/* Reveal on scroll */
 const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.15 });
 document.querySelectorAll('.row, .card').forEach((el) => io.observe(el));
 
