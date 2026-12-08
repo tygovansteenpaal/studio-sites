@@ -1,47 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tygo van Steenpaal | Studio Sites</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0c0c0c;color:#fff;font-family:'Inter Tight',sans-serif;padding:6vw}
-h1{font-size:clamp(40px,7vw,110px);font-weight:800;line-height:.9;letter-spacing:-.04em;margin-bottom:6vh}
-p.i{color:#888;max-width:560px;line-height:1.5;margin-bottom:8vh}
-a.r{display:grid;grid-template-columns:60px 1fr auto;align-items:center;border-top:1px solid #2a2a2a;padding:28px 0;color:#fff;text-decoration:none;transition:padding .3s,color .3s}
-a.r:last-of-type{border-bottom:1px solid #2a2a2a}
-a.r:hover{padding-left:18px;color:var(--c)}
-a.r b{font-size:clamp(28px,4vw,60px);font-weight:800;letter-spacing:-.03em}
-a.r span{color:#777;font-size:14px}
-a.r img{width:120px;height:70px;object-fit:cover;border-radius:6px;margin-right:20px;vertical-align:middle}
-a.r{grid-template-columns:60px 140px 1fr auto}
-.hero-car{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:14px;margin-bottom:6vh}
-.me{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:14vh;border-top:1px solid #2a2a2a;padding-top:6vh}
-.me h2{font-size:clamp(30px,4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:.95}
-.me p{color:#999;line-height:1.6}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.chips span{border:1px solid #333;border-radius:30px;padding:6px 14px;font-size:13px}
-.me a{color:#fff}
-@media(max-width:800px){a.r{grid-template-columns:40px 1fr}a.r img,a.r span:last-child{display:none}.me{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Sites | Tygo van Steenpaal</title>
+  <meta name="description" content="Five concept sites for brands that do not exist, each built with a different stack.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<h1>Tygo van<br>Steenpaal.</h1>
-<p class="i">Full-stack developer from the Netherlands. I build games, web apps and tools. Below: my portfolio in four styles, plus a car brand concept. Each is a single HTML file with hand-written CSS and JavaScript. Images generated with Higgsfield.</p>
-<a href="orvel/"><img class="hero-car" src="orvel/img/studio.jpg" alt="ORVEL GT-1 concept car"></a>
-<a class="r" href="kader/" style="--c:#ff1f6b"><span>01</span><img src="shared/img/p-kader.jpg" alt=""><b>Reel Edition</b><span>Portfolio style 01</span></a>
-<a class="r" href="noorderlicht/" style="--c:#9cd2ff"><span>02</span><img src="shared/img/nebula.jpg" alt=""><b>Night Sky Edition</b><span>Portfolio style 02</span></a>
-<a class="r" href="northpaw/" style="--c:#bbb"><span>03</span><img src="shared/img/p-northpaw.jpg" alt=""><b>Editorial Edition</b><span>Portfolio style 03</span></a>
-<a class="r" href="unscripted/" style="--c:#ff6a3d"><span>04</span><img src="shared/img/p-unscripted.jpg" alt=""><b>Experience Edition</b><span>Portfolio style 04</span></a>
-<a class="r" href="orvel/" style="--c:#3fe0b5"><span>05</span><img src="orvel/img/dunes.jpg" alt=""><b>ORVEL GT-1</b><span>Car brand concept, all styles combined</span></a>
-<section class="me">
-  <h2>About</h2>
-  <div>
-    <p>Full-stack developer from the Netherlands. I build games, web apps and tools. Off the clock: gym and gaming.</p>
-    <div class="chips"><span>TypeScript</span><span>JavaScript</span><span>PHP</span><span>C++</span><span>Python</span><span>Three.js</span><span>Tailwind</span></div>
-    <p><a href="https://tygovansteenpaal.github.io/portfolio/">Portfolio</a> · <a href="https://github.com/tygovansteenpaal">GitHub</a> · <a href="https://www.linkedin.com/in/tygo-van-steen-37715a3a9">LinkedIn</a></p>
-  </div>
-</section>
+  <header>
+    <span>Studio Sites</span>
+    <a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Studio<br><em>Sites.</em></h1>
+      <p><b><span id="count">5</span> concept sites for brands that do not exist.</b> A car, a festival, a planetarium, a boxing club and a game studio, each built with a different stack and each in its own repository.</p>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Filter by technology"></nav>
+    <section class="list" id="list"></section>
+    <section class="cards" id="cards" aria-label="All projects"></section>
+  </main>
+
+  <div class="preview" id="preview" aria-hidden="true"></div>
+
+  <footer>
+    <span>Concept, design and code by <a href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener">Tygo van Steenpaal</a></span>
+    <span>This overview: HTML, CSS and JavaScript. Images generated with Higgsfield.</span>
+  </footer>
 </body>
 </html>
